@@ -1,0 +1,32 @@
+# Python virtual environments
+.venv/
+.venv*/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Large data archives (per data size notes)
+*.zip
+*.7z
+*.tar
+*.mp4
+
+# Portfolio runtime artifacts
+.portfolio-runtime/
+
+# Local backups
+restore_duplicates_backup_2026-11-26/
+
+# Kiro IDE settings
+.kiro/

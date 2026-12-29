@@ -1,0 +1,51 @@
+1
+00:00:00,600 --> 00:00:07,333
+Welcome to Ocean Protection Gap Intelligence, where marine evidence becomes grounded answers and clearer action.
+
+2
+00:00:08,400 --> 00:00:18,568
+Protection records, biodiversity, habitat evidence and fishing pressure each tell part of the ocean story. But they often live in separate datasets.
+
+3
+00:00:20,400 --> 00:00:29,108
+The global ambition is clear: protect thirty per cent of the ocean by 2030. Knowing where to begin is the harder question.
+
+4
+00:00:31,400 --> 00:00:43,292
+The tool brings six evidence families together: protected areas, important areas, marine mammals, sharks and rays, fishing pressure, and country context, all in one interactive map.
+
+5
+00:00:43,400 --> 00:00:51,693
+Start with a place. Search for a country to focus its land, exclusive economic zone, evidence and pressure indicators.
+
+6
+00:00:53,500 --> 00:01:06,117
+Here we select Fiji. The map moves to its waters, outlines the exclusive economic zone, and opens a country evidence card with protection, biodiversity, pressure and source datasets.
+
+7
+00:01:09,400 --> 00:01:25,666
+Next, ask Ocean Intelligence a natural-language question: how protected is Fiji? The answer stays grounded in the same country figures, explaining reported protection, important areas, unprotected area and fishing pressure without hiding the underlying map.
+
+8
+00:01:27,400 --> 00:01:40,087
+A second question asks to show gaps for key biodiversity areas. The assistant switches on K B A gap mode, filters the map and highlights important areas where no protection was found in the source data.
+
+9
+00:01:42,400 --> 00:01:53,183
+Fiji shows zero point nine per cent protected, one point seven per cent of important areas protected, and about three hundred forty-five thousand square kilometres unprotected.
+
+10
+00:01:54,400 --> 00:02:01,618
+A gap is a signal to investigate. It is indicative, and it is not a recommendation to protect an area.
+
+11
+00:02:04,400 --> 00:02:14,467
+Ocean Intelligence connects each question to country statistics, map actions, source evidence, methods and caveats, so the answer remains visible and reviewable.
+
+12
+00:02:17,400 --> 00:02:26,413
+The result is a clearer path from evidence, to insight, to action: a common starting point for planners, analysts and conservation experts.
+
+13
+00:02:29,400 --> 00:02:36,094
+Ocean Protection Gap Intelligence. Explore, ask, analyse, and act with evidence.
