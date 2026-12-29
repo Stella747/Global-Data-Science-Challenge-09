@@ -1,0 +1,65 @@
+# Python virtual environments
+.venv/
+.venv*/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Env / secrets
+.env
+*.local
+
+# Local server logs
+*.log
+
+# Large raw input data (Datasets.zip is ~560 MB). Share via agreed storage,
+# rebuild processed files with the scripts in scripts/.
+data/raw/
+
+# Built snapshots. Week 3+ include IMMA rows, whose licence forbids passing the data on.
+# Rebuild with scripts/build_data.py.
+data/processed/releases/
+data/processed/.build_*/
+
+# Gap shapes (scripts/build_gaps.py). Derived from IMMA geometry, so the same
+# licence applies; also includes the builder's .build_* staging folder.
+data/processed/gaps/
+
+# Files from an older local build (wip-map-layers). They hold IMMA geometry or
+# numbers derived from it (CC BY-NC-SA 4.0), so they must not be committed.
+data/processed/map/IMMA.geojson
+data/processed/map/GAPS.geojson
+data/processed/boundaries/important_area_flags.json
+data/processed/boundaries/country_stats.json
+data/processed/boundaries/wdpa_status_check.json
+data/processed/cache/
+
+# Full WDPA map layer (scripts/build_wdpa_layer.py, about 16 MB). WDPA only, no IMMA,
+# but it is a big built file: it lives in the shared bucket (processed/layers/) and
+# build.sh syncs it into the image. Rebuild with scripts/build_wdpa_layer.py.
+data/processed/layers/
+# Display copies, gap display copies, geographic-region pieces and the stats cache
+# (scripts/build_display.py, build_geo_regions.py, build_country_stats.py). They hold
+# IMMA geometry or numbers derived from it, so the same licence applies. Rebuild with
+# scripts/refresh_pipeline.py. Note: frontend/data/eez.geojson IS tracked (needed at runtime).
+data/processed/display/
+data/processed/geo_regions/
+data/processed/_stats_cache/
+# Agents' precomputed inputs (scripts/build_agent_data.py; KBA trigger species and
+# IMMA-derived overlaps) and per-country stats (scripts/build_country_stats.py,
+# includes IMMA-derived numbers). They live in the data bucket, synced by build.sh.
+data/processed/agents/
+data/processed/country_protection.json
+# Fishing pressure from Global Fishing Watch (scripts/build_pressure.py; CC BY-NC 4.0, credit GFW).
+# In the data bucket, synced by build.sh. The raw API responses stay under data/raw/GFW/.
+data/processed/pressure/
+# Local backups of processed data
+data/_backup_*/
+
+# A local `pip freeze` of the whole environment. Not used by the app: the image installs
+# backend/requirements.txt. Keep it out of git.
+/requirements.txt

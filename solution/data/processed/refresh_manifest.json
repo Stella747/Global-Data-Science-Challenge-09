@@ -1,0 +1,106 @@
+{
+ "refreshed_at": "2026-11-30T11:26:21.752453+00:00",
+ "sources": {
+  "wdpa": {
+   "path": "data/raw/WPDA/WDPA_WDOECM_Nov2026_Public_marine.gdb",
+   "release_date": "2026-11-01",
+   "bytes": 441278720,
+   "mtime": 1793614930.0,
+   "files": 52,
+   "label": "WDPA / WD-OECM (marine)",
+   "older_versions_present": []
+  },
+  "kba": {
+   "path": "data/raw/KBA/KBA_Data/KBAsGlobal_2026_March_01_POL.shp",
+   "release_date": "2026-03-01",
+   "bytes": 450742511,
+   "mtime": 1775037568.0,
+   "files": 8,
+   "label": "Key Biodiversity Areas",
+   "older_versions_present": []
+  },
+  "kba_species": {
+   "path": "data/raw/KBA/KBA_Data/March_2026_KBA_Trigger_Species.xlsx",
+   "release_date": "2026-03-01",
+   "bytes": 9993288,
+   "mtime": 1774006700.0,
+   "files": 1,
+   "label": "KBA trigger species",
+   "older_versions_present": []
+  },
+  "imma": {
+   "path": "data/raw/IMMA/iucn-imma.geojson",
+   "release_date": null,
+   "bytes": 160442856,
+   "mtime": 1767536220.0,
+   "files": 1,
+   "label": "Important Marine Mammal Areas",
+   "older_versions_present": []
+  },
+  "ebsa": {
+   "path": "data/raw/EBSA",
+   "release_date": null,
+   "bytes": 19543749,
+   "mtime": 1795774693.3416908,
+   "files": 67,
+   "label": "EBSAs (CBD workshops)",
+   "older_versions_present": [],
+   "set_size": 15
+  },
+  "eez": {
+   "path": "data/raw/EEZ/EEZ/Intersect_EEZ_IHO_v5_20241010.shp",
+   "release_date": "2024-10-10",
+   "bytes": 175423846,
+   "mtime": 1786947454.0,
+   "files": 6,
+   "label": "EEZ x IHO sea areas (Marine Regions)",
+   "older_versions_present": []
+  },
+  "m49": {
+   "path": "data/raw/M49/m49.csv",
+   "release_date": null,
+   "bytes": 23113,
+   "mtime": 1795623526.0,
+   "files": 1,
+   "label": "UN M49 country groupings",
+   "older_versions_present": []
+  },
+  "isra": null,
+  "fishing": null
+ },
+ "record_counts": {
+  "wdpa_polygons": 17514,
+  "wdpa_points": 480,
+  "ebsa": 336,
+  "imma": 323,
+  "kba": 16222,
+  "total": 34875
+ },
+ "changes_since_previous": {
+  "wdpa_polygons": {
+   "before": null,
+   "after": 17514
+  },
+  "wdpa_points": {
+   "before": null,
+   "after": 480
+  },
+  "ebsa": {
+   "before": null,
+   "after": 336
+  },
+  "imma": {
+   "before": null,
+   "after": 323
+  },
+  "kba": {
+   "before": null,
+   "after": 16222
+  },
+  "total": {
+   "before": null,
+   "after": 34875
+  }
+ },
+ "steps_run": []
+}

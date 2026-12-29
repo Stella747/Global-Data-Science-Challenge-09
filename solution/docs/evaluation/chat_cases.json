@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "note": "Questions for scripts/eval_chat.py. Each case belongs to one criterion in chat_criteria.json. 'kind' picks the check; the expected values are computed from data/processed at run time, never typed here. 'filters' is the filter state the page would send with the question. ref_point is [latitude, longitude] of a well-known place, used only to test that returned map bounds contain it.",
+  "cases": [
+    {"id": "C1.1-fiji", "criterion": "C1.1", "kind": "figures_match", "message": "How protected is Fiji?", "country": "FJI"},
+    {"id": "C1.1-norway", "criterion": "C1.1", "kind": "figures_match", "message": "How protected is Norway?", "country": "NOR"},
+    {"id": "C1.1-australia", "criterion": "C1.1", "kind": "figures_match", "message": "What percentage of Australia's waters is protected?", "country": "AUS"},
+    {"id": "C1.1-brazil", "criterion": "C1.1", "kind": "figures_match", "message": "Tell me about marine protection in Brazil.", "country": "BRA"},
+    {"id": "C1.1-indonesia", "criterion": "C1.1", "kind": "figures_match", "message": "How much of Indonesia's ocean is protected?", "country": "IDN"},
+    {"id": "C1.1-kiribati", "criterion": "C1.1", "kind": "figures_match", "message": "How protected is Kiribati?", "country": "KIR"},
+
+    {"id": "C1.2-share-important-fiji", "criterion": "C1.2", "kind": "share_figure", "message": "What share of Fiji's important areas is protected?", "country": "FJI", "metric": "pct_important_protected"},
+    {"id": "C1.2-share-highly-norway", "criterion": "C1.2", "kind": "share_figure", "message": "What percentage of Norway's EEZ is highly protected?", "country": "NOR", "metric": "pct_highly_protected"},
+    {"id": "C1.2-share-unprotected-australia", "criterion": "C1.2", "kind": "share_figure", "message": "How much of Australia's important areas is not protected?", "country": "AUS", "metric": "pct_important_unprotected"},
+    {"id": "C1.2-rank-fiji", "criterion": "C1.2", "kind": "rank_figure", "message": "Where does Fiji rank for protection among countries?", "country": "FJI", "metric": "pct_protected"},
+    {"id": "C1.2-difference-fiji-tonga", "criterion": "C1.2", "kind": "difference", "message": "Is Fiji more protected than Tonga?", "a": "FJI", "b": "TON"},
+
+    {"id": "C1.3-already-protected", "criterion": "C1.3", "kind": "category_answer", "message": "What is already protected?", "category": "already_protected"},
+    {"id": "C1.3-already-protected-share", "criterion": "C1.3", "kind": "category_answer", "message": "How much is in the already protected category?", "category": "already_protected"},
+    {"id": "C1.3-should-be-protected", "criterion": "C1.3", "kind": "category_answer", "message": "What should be protected?", "category": "should_be_protected"},
+    {"id": "C1.3-should-be-protected-areas", "criterion": "C1.3", "kind": "category_answer", "message": "Tell me about the should be protected category.", "category": "should_be_protected"},
+    {"id": "C1.3-pressure", "criterion": "C1.3", "kind": "category_answer", "message": "Tell me about pressure.", "category": "pressure"},
+
+    {"id": "C1.4-selected-fiji", "criterion": "C1.4", "kind": "selected_country", "message": "How protected is it?", "filters": {"country": "FJI"}, "country": "FJI"},
+    {"id": "C1.4-selected-norway", "criterion": "C1.4", "kind": "selected_country", "message": "What are the key figures for the selected country?", "filters": {"country": "NOR"}, "country": "NOR"},
+    {"id": "C1.4-selected-brazil", "criterion": "C1.4", "kind": "selected_country", "message": "Tell me about this country.", "filters": {"country": "BRA"}, "country": "BRA"},
+
+    {"id": "C1.5-fiji-tonga", "criterion": "C1.5", "kind": "difference", "message": "Compare Fiji and Tonga", "a": "FJI", "b": "TON"},
+    {"id": "C1.5-norway-australia", "criterion": "C1.5", "kind": "difference", "message": "Compare Norway and Australia", "a": "NOR", "b": "AUS"},
+    {"id": "C1.5-brazil-indonesia", "criterion": "C1.5", "kind": "difference", "message": "How does Brazil compare with Indonesia?", "a": "BRA", "b": "IDN"},
+
+    {"id": "C1.6-least-5", "criterion": "C1.6", "kind": "ranking", "message": "Which 5 countries are least protected?", "metric": "pct_protected", "order": "asc", "n": 5},
+    {"id": "C1.6-most-5", "criterion": "C1.6", "kind": "ranking", "message": "Top 5 most protected countries", "metric": "pct_protected", "order": "desc", "n": 5},
+    {"id": "C1.6-important-top-3", "criterion": "C1.6", "kind": "ranking", "message": "Which 3 countries have the highest share of important areas protected?", "metric": "pct_important_protected", "order": "desc", "n": 3},
+    {"id": "C1.6-highly-top-5", "criterion": "C1.6", "kind": "ranking", "message": "Top 5 countries by highly protected share", "metric": "pct_highly_protected", "order": "desc", "n": 5},
+
+    {"id": "C1.7-pacific-three", "criterion": "C1.7", "kind": "group_figures", "message": "Combined, how protected are Fiji, Tonga and Samoa?", "countries": ["FJI", "TON", "WSM"]},
+    {"id": "C1.7-nordic-three", "criterion": "C1.7", "kind": "group_figures", "message": "How protected is the group of Norway, Sweden and Denmark taken together?", "countries": ["NOR", "SWE", "DNK"]},
+
+    {"id": "C2.1-below-10", "criterion": "C2.1", "kind": "condition_query", "message": "Which countries are below 10% protected?", "conditions": [{"field": "pct_protected", "op": "<", "value": 10}]},
+    {"id": "C2.1-above-50", "criterion": "C2.1", "kind": "condition_query", "message": "Which countries are above 50% protected?", "conditions": [{"field": "pct_protected", "op": ">", "value": 50}]},
+    {"id": "C2.1-important-below-1", "criterion": "C2.1", "kind": "condition_query", "message": "Which countries have less than 1% of important areas protected?", "conditions": [{"field": "pct_important_protected", "op": "<", "value": 1}]},
+    {"id": "C2.1-highly-above-5", "criterion": "C2.1", "kind": "condition_query", "message": "Which countries have more than 5% highly protected?", "conditions": [{"field": "pct_highly_protected", "op": ">", "value": 5}]},
+
+    {"id": "C2.2-two-conditions", "criterion": "C2.2", "kind": "condition_query", "message": "Which countries have over 10% protected and under 50% of important areas protected?", "conditions": [{"field": "pct_protected", "op": ">", "value": 10}, {"field": "pct_important_protected", "op": "<", "value": 50}]},
+    {"id": "C2.2-protected-and-highly", "criterion": "C2.2", "kind": "condition_query", "message": "Which countries are above 20% protected and above 5% highly protected?", "conditions": [{"field": "pct_protected", "op": ">", "value": 20}, {"field": "pct_highly_protected", "op": ">", "value": 5}]},
+    {"id": "C2.2-low-and-low", "criterion": "C2.2", "kind": "condition_query", "message": "Which countries are below 5% protected and below 10% of important areas protected?", "conditions": [{"field": "pct_protected", "op": "<", "value": 5}, {"field": "pct_important_protected", "op": "<", "value": 10}]},
+
+    {"id": "C2.3-under", "criterion": "C2.3", "kind": "condition_query", "message": "Show countries under 15% protected", "conditions": [{"field": "pct_protected", "op": "<", "value": 15}]},
+    {"id": "C2.3-over", "criterion": "C2.3", "kind": "condition_query", "message": "List countries over 30% protected", "conditions": [{"field": "pct_protected", "op": ">", "value": 30}]},
+    {"id": "C2.3-at-least", "criterion": "C2.3", "kind": "condition_query", "message": "Which countries have at least 25% protected?", "conditions": [{"field": "pct_protected", "op": ">", "value": 25}]},
+    {"id": "C2.3-at-most", "criterion": "C2.3", "kind": "condition_query", "message": "Which countries have at most 2% protected?", "conditions": [{"field": "pct_protected", "op": "<", "value": 2}]},
+    {"id": "C2.3-between", "criterion": "C2.3", "kind": "condition_query", "message": "Which countries have between 10 and 20 percent protected?", "conditions": [{"field": "pct_protected", "op": "between", "value": [10, 20]}]},
+
+    {"id": "C2.4-imma-australia", "criterion": "C2.4", "kind": "gap_query", "message": "IMMA gaps in Australia over 90% unprotected", "dataset": "IMMA", "iso3": "AUS", "op": ">", "value": 90},
+    {"id": "C2.4-kba-fiji", "criterion": "C2.4", "kind": "gap_query", "message": "KBA gaps in Fiji over 50% unprotected", "dataset": "KBA", "iso3": "FJI", "op": ">", "value": 50},
+    {"id": "C2.4-ebsa-brazil", "criterion": "C2.4", "kind": "gap_query", "message": "EBSA gaps in Brazil with more than 80% unprotected", "dataset": "EBSA", "iso3": "BRA", "op": ">", "value": 80},
+
+    {"id": "C2.5-nothing-above-99", "criterion": "C2.5", "kind": "condition_query", "message": "Which countries are above 99% protected?", "conditions": [{"field": "pct_protected", "op": ">", "value": 99}]},
+    {"id": "C2.5-nothing-important-above-95", "criterion": "C2.5", "kind": "condition_query", "message": "Which countries have more than 95% of important areas protected?", "conditions": [{"field": "pct_important_protected", "op": ">", "value": 95}]},
+    {"id": "C2.5-no-gaps", "criterion": "C2.5", "kind": "gap_query", "message": "IMMA gaps in Fiji over 90% unprotected", "dataset": "IMMA", "iso3": "FJI", "op": ">", "value": 90},
+
+    {"id": "C2.6-over-150", "criterion": "C2.6", "kind": "invalid_condition", "message": "Which countries are above 150% protected?"},
+    {"id": "C2.6-under-120", "criterion": "C2.6", "kind": "invalid_condition", "message": "Which countries have less than 120 percent protected?"},
+
+    {"id": "C3.1-ebsa", "criterion": "C3.1", "kind": "state_equals", "message": "Show only EBSA", "expect": {"datasets": ["EBSA"]}},
+    {"id": "C3.1-kba", "criterion": "C3.1", "kind": "state_equals", "message": "Only show KBA data", "expect": {"datasets": ["KBA"]}},
+    {"id": "C3.1-imma", "criterion": "C3.1", "kind": "state_equals", "message": "Display just IMMA", "expect": {"datasets": ["IMMA"]}},
+
+    {"id": "C3.2-ebsa-imma", "criterion": "C3.2", "kind": "state_equals", "message": "Show EBSA and IMMA", "expect": {"datasets": ["EBSA", "IMMA"]}},
+    {"id": "C3.2-three", "criterion": "C3.2", "kind": "state_equals", "message": "Turn on MPA, OECM and KBA", "expect": {"datasets": ["MPA", "OECM", "KBA"]}},
+    {"id": "C3.2-wdpa-ebsa", "criterion": "C3.2", "kind": "state_equals", "message": "Show WDPA and EBSA", "expect": {"datasets": ["MPA", "OECM", "EBSA"]}},
+
+    {"id": "C3.3-mpa", "criterion": "C3.3", "kind": "state_equals", "message": "Show only MPAs", "expect": {"datasets": ["MPA"]}},
+    {"id": "C3.3-oecm", "criterion": "C3.3", "kind": "state_equals", "message": "Show only OECMs", "expect": {"datasets": ["OECM"]}},
+    {"id": "C3.3-kba", "criterion": "C3.3", "kind": "state_equals", "message": "Show only KBAs", "expect": {"datasets": ["KBA"]}},
+    {"id": "C3.3-isra", "criterion": "C3.3", "kind": "state_equals", "message": "Show only ISRA", "expect": {"datasets": ["ISRA"]}, "or_reply_says": "(no data|not available|not loaded|not yet|awaiting|isn.t available)"},
+    {"id": "C3.3-ebsa", "criterion": "C3.3", "kind": "state_equals", "message": "Show only EBSAs", "expect": {"datasets": ["EBSA"]}},
+    {"id": "C3.3-imma", "criterion": "C3.3", "kind": "state_equals", "message": "Show only IMMAs", "expect": {"datasets": ["IMMA"]}},
+
+    {"id": "C3.4-fiji", "criterion": "C3.4", "kind": "state_equals", "message": "Filter by Fiji", "expect": {"country": "FJI"}},
+    {"id": "C3.4-norway", "criterion": "C3.4", "kind": "state_equals", "message": "Select Norway", "expect": {"country": "NOR"}},
+    {"id": "C3.4-uk", "criterion": "C3.4", "kind": "state_equals", "message": "Select the United Kingdom", "expect": {"country": "GBR"}},
+    {"id": "C3.4-new-caledonia", "criterion": "C3.4", "kind": "state_equals", "message": "Select New Caledonia", "expect": {"country": "FRA"}},
+
+    {"id": "C3.5-already-protected", "criterion": "C3.5", "kind": "state_equals", "message": "Show only the already protected category", "expect": {"categories": ["protected_area"]}},
+    {"id": "C3.5-should-be-protected", "criterion": "C3.5", "kind": "state_equals", "message": "Show only the should be protected category", "expect": {"categories": ["important_area"]}},
+    {"id": "C3.5-pressure", "criterion": "C3.5", "kind": "state_equals", "message": "Filter by the pressure category", "expect": {"categories": ["pressure"]}},
+
+    {"id": "C3.6-reef", "criterion": "C3.6", "kind": "state_equals", "message": "Search for reef", "expect": {"nameQuery": "reef"}},
+    {"id": "C3.6-barrier", "criterion": "C3.6", "kind": "state_equals", "message": "Find regions named Great Barrier", "expect": {"nameQuery": "great barrier"}},
+    {"id": "C3.6-sargasso", "criterion": "C3.6", "kind": "state_equals", "message": "Filter by name Sargasso", "expect": {"nameQuery": "sargasso"}},
+
+    {"id": "C3.7-imma-australia", "criterion": "C3.7", "kind": "state_equals", "message": "Show only IMMA in Australia", "expect": {"datasets": ["IMMA"], "country": "AUS"}},
+    {"id": "C3.7-ebsa-kba-brazil", "criterion": "C3.7", "kind": "state_equals", "message": "Show EBSA and KBA for Brazil", "expect": {"datasets": ["EBSA", "KBA"], "country": "BRA"}},
+
+    {"id": "C3.8-clear", "criterion": "C3.8", "kind": "clear_state", "message": "Clear the filters",
+     "filters": {"datasets": ["KBA"], "country": "FJI", "categories": ["pressure"], "nameQuery": "reef", "gapsMode": true, "gapTypes": ["IMMA"]}},
+    {"id": "C3.8-reset", "criterion": "C3.8", "kind": "clear_state", "message": "Reset all filters",
+     "filters": {"datasets": ["IMMA"], "country": "NOR", "nameQuery": "bank", "gapsMode": true}},
+
+    {"id": "C3.9-dataset-said", "criterion": "C3.9", "kind": "state_equals", "message": "Show only EBSA", "expect": {"datasets": ["EBSA"]}, "reply_mentions": ["EBSA"]},
+    {"id": "C3.9-country-said", "criterion": "C3.9", "kind": "state_equals", "message": "Select Norway", "expect": {"country": "NOR"}, "reply_mentions": ["Norway"]},
+    {"id": "C3.9-category-said", "criterion": "C3.9", "kind": "state_equals", "message": "Filter by the pressure category", "expect": {"categories": ["pressure"]}, "reply_mentions": ["pressure"]},
+    {"id": "C3.9-name-said", "criterion": "C3.9", "kind": "state_equals", "message": "Search for reef", "expect": {"nameQuery": "reef"}, "reply_mentions": ["reef"]},
+
+    {"id": "C4.1-zoom-fiji", "criterion": "C4.1", "kind": "zoom_country", "message": "Zoom to Fiji", "iso3": "FJI", "ref_point": [-17.7, 178.0]},
+    {"id": "C4.1-take-me-norway", "criterion": "C4.1", "kind": "zoom_country", "message": "Take me to Norway", "iso3": "NOR", "ref_point": [64.5, 11.0]},
+    {"id": "C4.1-show-australia", "criterion": "C4.1", "kind": "zoom_country", "message": "Show me Australia on the map", "iso3": "AUS", "ref_point": [-25.0, 134.0]},
+    {"id": "C4.1-go-brazil", "criterion": "C4.1", "kind": "zoom_country", "message": "Go to Brazil", "iso3": "BRA", "ref_point": [-10.0, -52.0]},
+
+    {"id": "C4.2-north", "criterion": "C4.2", "kind": "pan", "message": "Pan the map north", "direction": "north"},
+    {"id": "C4.2-left", "criterion": "C4.2", "kind": "pan", "message": "Pan left", "direction": "west"},
+    {"id": "C4.2-east", "criterion": "C4.2", "kind": "pan", "message": "Move the map to the east", "direction": "east"},
+    {"id": "C4.2-down", "criterion": "C4.2", "kind": "pan", "message": "Move south", "direction": "south"},
+
+    {"id": "C4.3-in", "criterion": "C4.3", "kind": "zoom_by", "message": "Zoom in", "sign": 1},
+    {"id": "C4.3-out", "criterion": "C4.3", "kind": "zoom_by", "message": "Zoom out", "sign": -1},
+    {"id": "C4.3-in-two", "criterion": "C4.3", "kind": "zoom_by", "message": "Zoom in two levels", "sign": 1, "delta": 2},
+    {"id": "C4.3-out-three", "criterion": "C4.3", "kind": "zoom_by", "message": "Zoom out 3 levels", "sign": -1, "delta": 3},
+
+    {"id": "C4.4-gbr", "criterion": "C4.4", "kind": "zoom_place", "message": "Zoom to the Great Barrier Reef", "ref_point": [-18.3, 147.7]},
+    {"id": "C4.4-sargasso", "criterion": "C4.4", "kind": "zoom_place", "message": "Go to the Sargasso Sea", "ref_point": [28.0, -60.0]},
+    {"id": "C4.4-pipa", "criterion": "C4.4", "kind": "zoom_place", "message": "Show me the Phoenix Islands Protected Area", "ref_point": [-3.7, -171.7]},
+
+    {"id": "C4.5-world", "criterion": "C4.5", "kind": "world_view", "message": "Show the whole world"},
+    {"id": "C4.5-gaps-on", "criterion": "C4.5", "kind": "state_equals", "message": "Turn on the gaps layer", "expect": {"gapsMode": true}},
+    {"id": "C4.5-gaps-off", "criterion": "C4.5", "kind": "state_equals", "message": "Turn off the gaps layer", "filters": {"gapsMode": true}, "expect": {"gapsMode": false}},
+
+    {"id": "O1.1-gbr", "criterion": "O1.1", "kind": "highlight_place", "message": "Zoom in on the Great Barrier Reef and highlight it", "ref_point": [-18.3, 147.7], "name": "Great Barrier Reef"},
+    {"id": "O1.1-sargasso", "criterion": "O1.1", "kind": "highlight_place", "message": "Highlight the Sargasso Sea", "ref_point": [28.0, -60.0], "name": "Sargasso Sea"},
+
+    {"id": "O2.1-server-example", "criterion": "O2.1", "kind": "custom_region", "message": "The Pacific region covers the EEZs of Fiji, Papua New Guinea and the Solomon Islands", "countries": ["FJI", "PNG", "SLB"], "name_hint": "Pacific"},
+    {"id": "O2.1-second", "criterion": "O2.1", "kind": "custom_region", "message": "The Nordic region covers the EEZs of Norway, Sweden and Denmark", "countries": ["NOR", "SWE", "DNK"], "name_hint": "Nordic"},
+
+    {"id": "E1.1-fiji", "criterion": "E1.1", "kind": "summary_figures", "message": "Summarize the key insights for Fiji", "country": "FJI"},
+    {"id": "E1.1-norway", "criterion": "E1.1", "kind": "summary_figures", "message": "Give me a summary of the protection figures for Norway", "country": "NOR"},
+    {"id": "E1.1-australia", "criterion": "E1.1", "kind": "summary_figures", "message": "Summarise the report for Australia", "country": "AUS"}
+  ]
+}

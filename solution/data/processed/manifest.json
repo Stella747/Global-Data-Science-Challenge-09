@@ -1,0 +1,311 @@
+{
+  "built_at": "2026-11-24T07:59:42+00:00",
+  "git_commit": "279417ba8f1767e4f5dee199c011db78e7390863",
+  "simplify_tolerance_deg": 0.005,
+  "datasets": {
+    "WDPA": {
+      "week": 1,
+      "graded": true,
+      "status": "loaded",
+      "rows": 17994,
+      "inputs": [
+        {
+          "path": "data/raw/WDPA_WDOECM_Nov2026_Public_marine/WDPA_WDOECM_Nov2026_Public_marine.gdb",
+          "exists": true,
+          "files": 52,
+          "bytes": 441278720
+        }
+      ]
+    },
+    "EBSA": {
+      "week": 2,
+      "graded": true,
+      "status": "loaded",
+      "rows": 336,
+      "inputs": [
+        {
+          "path": "data/raw/EBSA/Arctic_EBSAs/Arctic_EBSAs.shp",
+          "exists": true,
+          "bytes": 517976,
+          "modified": "2015-05-06T09:30:38+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/Baltic_Sea_EBSAs/Baltic_Sea_EBSAs.shp",
+          "exists": true,
+          "bytes": 1913800,
+          "modified": "2023-02-22T10:03:46+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/Black_Sea_and_Caspian_Sea_EBSAs/Black_Sea_and_Caspian_Sea_EBSAs.shp",
+          "exists": true,
+          "bytes": 592640,
+          "modified": "2023-02-22T10:03:42+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/Eastern_Tropical_and_Temperate_Pacific_EBSAs/Eastern_Tropical_and_Temperate_Pacific_EBSAs.shp",
+          "exists": true,
+          "bytes": 406380,
+          "modified": "2015-05-06T09:30:36+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/Mediterranean_EBSAs/Mediterranean_EBSAs.shp",
+          "exists": true,
+          "bytes": 1346804,
+          "modified": "2015-05-06T09:30:40+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/North-East_Atlantic_EBSAs/North-East_Atlantic_EBSAs.shp",
+          "exists": true,
+          "bytes": 1567424,
+          "modified": "2023-02-22T10:03:36+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/North-East_Indian_Ocean_Region_EBSAs/North-East_Indian_Ocean_Region_EBSAs.shp",
+          "exists": true,
+          "bytes": 409272,
+          "modified": "2023-02-22T10:03:38+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/North-West_Indian_Ocean_and_Adjacent_Gulf_Areas_EBSAs/North-West_Indian_Ocean_and_Adjacent_Gulf_Areas_EBSAs.shp",
+          "exists": true,
+          "bytes": 4613240,
+          "modified": "2023-02-22T10:03:34+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/North_Pacific_EBSAs/North_Pacific_EBSAs.shp",
+          "exists": true,
+          "bytes": 186012,
+          "modified": "2015-05-06T09:30:30+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/Northwest_Atlantic_EBSAs/Northwest_Atlantic_EBSAs.shp",
+          "exists": true,
+          "bytes": 292596,
+          "modified": "2015-05-06T09:30:42+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/Seas_of_East_Asia_EBSAs/Seas_of_East_Asia_EBSAs.shp",
+          "exists": true,
+          "bytes": 4823148,
+          "modified": "2023-02-22T10:03:40+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/South_East_Atlantic_EBSAs/South_East_Atlantic_EBSAs.shp",
+          "exists": true,
+          "bytes": 1143424,
+          "modified": "2015-05-06T09:30:38+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/South_Pacific_EBSAs/South_Pacific_EBSAs.shp",
+          "exists": true,
+          "bytes": 32104,
+          "modified": "2015-05-06T09:30:30+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/Southern_Indian_Ocean_EBSAs/Southern_Indian_Ocean_EBSAs.shp",
+          "exists": true,
+          "bytes": 1280040,
+          "modified": "2015-05-06T09:30:32+00:00"
+        },
+        {
+          "path": "data/raw/EBSA/Wider_Caribbean_and_Western_MidAtlantic_EBSAs/Wider_Caribbean_and_Western_MidAtlantic_EBSAs.shp",
+          "exists": true,
+          "bytes": 331816,
+          "modified": "2015-05-06T09:30:34+00:00"
+        }
+      ]
+    },
+    "IMMA": {
+      "week": 3,
+      "graded": true,
+      "status": "loaded",
+      "rows": 323,
+      "inputs": [
+        {
+          "path": "data/raw/IMMA/iucn-imma.geojson",
+          "exists": true,
+          "bytes": 160442856,
+          "modified": "2026-11-19T12:41:24.133224+00:00"
+        }
+      ]
+    },
+    "KBA": {
+      "week": 4,
+      "graded": true,
+      "status": "loaded",
+      "rows": 16222,
+      "inputs": [
+        {
+          "path": "data/raw/KBA/Field Names and Definitions March 2026.pdf",
+          "exists": true,
+          "bytes": 67112,
+          "modified": "2026-11-23T15:28:15.930502+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBA_metadata_March2026.docx",
+          "exists": true,
+          "bytes": 25083,
+          "modified": "2026-11-23T15:28:16.934485+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.cpg",
+          "exists": true,
+          "bytes": 5,
+          "modified": "2026-11-23T15:28:15.947159+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.dbf",
+          "exists": true,
+          "bytes": 894838,
+          "modified": "2026-11-23T15:28:15.960888+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.prj",
+          "exists": true,
+          "bytes": 147,
+          "modified": "2026-11-23T15:28:15.975494+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.sbn",
+          "exists": true,
+          "bytes": 2996,
+          "modified": "2026-11-23T15:28:15.987081+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.sbx",
+          "exists": true,
+          "bytes": 292,
+          "modified": "2026-11-23T15:28:15.999368+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.shp",
+          "exists": true,
+          "bytes": 8136,
+          "modified": "2026-11-23T15:28:16.012892+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.shp.CAM-L-173.14176.15760.sr.lock",
+          "exists": true,
+          "bytes": 0,
+          "modified": "2026-11-23T15:28:16.025526+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.shp.CAM-L-173.26596.15760.sr.lock",
+          "exists": true,
+          "bytes": 0,
+          "modified": "2026-11-23T15:28:16.037544+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.shp.CAM-L-173.27424.15760.sr.lock",
+          "exists": true,
+          "bytes": 0,
+          "modified": "2026-11-23T15:28:16.049028+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.shp.CAM-L-173.27472.15760.sr.lock",
+          "exists": true,
+          "bytes": 0,
+          "modified": "2026-11-23T15:28:16.061762+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.shp.xml",
+          "exists": true,
+          "bytes": 410315,
+          "modified": "2026-11-23T15:28:16.073609+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_PNT.shx",
+          "exists": true,
+          "bytes": 2396,
+          "modified": "2026-11-23T15:28:16.087495+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_POL.cpg",
+          "exists": true,
+          "bytes": 5,
+          "modified": "2026-11-23T15:28:16.100186+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_POL.dbf",
+          "exists": true,
+          "bytes": 39712066,
+          "modified": "2026-11-23T15:28:16.159802+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_POL.prj",
+          "exists": true,
+          "bytes": 147,
+          "modified": "2026-11-23T15:28:16.180374+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_POL.sbn",
+          "exists": true,
+          "bytes": 153076,
+          "modified": "2026-11-23T15:28:16.192023+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_POL.sbx",
+          "exists": true,
+          "bytes": 7084,
+          "modified": "2026-11-23T15:28:16.205552+00:00"
+        },
+        {
+          "path": "data/raw/KBA/KBAsGlobal_2026_March_01_POL.shp",
+          "exists": true,
+          "bytes": 409721436,
+          "modified": "2026-11-23T15:28:16.844171+00:00"
+        }
+      ]
+    },
+    "MPATLAS": {
+      "week": null,
+      "graded": false,
+      "status": "loaded",
+      "rows": 1567,
+      "inputs": [
+        {
+          "path": "data/raw/mpatlas_export_geo_w_tables_2026-09-14.gdb/mpatlas_published_summary_export_2026-09-14.gdb",
+          "exists": true,
+          "files": 31,
+          "bytes": 54370289
+        }
+      ]
+    }
+  },
+  "weeks": {
+    "1": {
+      "file": "releases/week1.parquet",
+      "rows": 17994,
+      "datasets": [
+        "WDPA"
+      ]
+    },
+    "2": {
+      "file": "releases/week2.parquet",
+      "rows": 18330,
+      "datasets": [
+        "EBSA",
+        "WDPA"
+      ]
+    },
+    "3": {
+      "file": "releases/week3.parquet",
+      "rows": 18653,
+      "datasets": [
+        "EBSA",
+        "IMMA",
+        "WDPA"
+      ]
+    },
+    "4": {
+      "file": "releases/week4.parquet",
+      "rows": 34875,
+      "datasets": [
+        "EBSA",
+        "IMMA",
+        "KBA",
+        "WDPA"
+      ]
+    }
+  }
+}

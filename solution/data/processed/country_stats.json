@@ -1,0 +1,4890 @@
+{
+ "generated_at": "2026-11-24T08:22:19+00:00",
+ "week": 4,
+ "snapshot": "week4.parquet",
+ "config": {
+  "version": 1,
+  "area_crs": "EPSG:6933",
+  "protected": {
+   "datasets": [
+    "WDPA",
+    "MPATLAS"
+   ],
+   "exclude_statuses": [
+    "Proposed"
+   ],
+   "notes": "WDPA polygons (protected areas and OECMs) plus MPAtlas designated zones. Overlaps are merged, so nothing counts twice. WDPA point sites cannot be overlaid and are left out."
+  },
+  "highly_protected": {
+   "source_dataset": "MPATLAS",
+   "level_field": "protection_mpaguide_level",
+   "levels": [
+    "full",
+    "high"
+   ],
+   "notes": "Proposed definition: MPAtlas MPA Guide levels full and high. Confirm with the organizers; change the list here."
+  },
+  "important": {
+   "datasets": [
+    "EBSA",
+    "IMMA",
+    "KBA",
+    "ISRA"
+   ],
+   "marine_only": {
+    "KBA": {
+     "min_area_at_sea_km2": 1
+    }
+   },
+   "notes": "Datasets without data yet are skipped automatically. KBAs cover land, freshwater and sea, so a KBA counts only when more than min_area_at_sea_km2 of it lies in the sea (inside the EEZ pieces of data/processed/eez.parquet, measured in area_crs). Applied by scripts/build_stats.py (stats and gaps) only; the snapshots and the graded counts keep every KBA. Decision 23 Nov: 1 km2 keeps 4,679 of 16,222 KBAs (March 2026 release, measured on the raw shapes). KBAs entirely on the high seas would be missed, because the EEZ data stops at national waters."
+  },
+  "pressure": {
+   "method": "not_configured",
+   "notes": "Waits for Global Fishing Watch (released 5 Dec). The calculation is undefined."
+  }
+ },
+ "countries": {
+  "AGO": {
+   "name": "Angola",
+   "eez_km2": 495861.9,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 10198.7,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 5,
+    "KBA": 3,
+    "WDPA": 2
+   },
+   "territories": {
+    "AGO": {
+     "name": "Angola",
+     "eez_km2": 495861.9,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 193364.8,
+   "fishing_hours_per_1000km2": 389.957,
+   "pressure_year": 2024
+  },
+  "ALB": {
+   "name": "Albania",
+   "eez_km2": 12165.6,
+   "protected_km2": 187.1,
+   "pct_protected": 1.54,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 7342.2,
+   "important_protected_km2": 118.8,
+   "pct_important_protected": 1.62,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 7,
+    "WDPA": 7
+   },
+   "territories": {
+    "ALB": {
+     "name": "Albania",
+     "eez_km2": 12165.6,
+     "protected_km2": 187.1,
+     "pct_protected": 1.54
+    }
+   },
+   "fishing_hours": 55427.7,
+   "fishing_hours_per_1000km2": 4556.101,
+   "pressure_year": 2024
+  },
+  "ARE": {
+   "name": "United Arab Emirates",
+   "eez_km2": 57837.4,
+   "protected_km2": 6264.7,
+   "pct_protected": 10.83,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 25651.3,
+   "important_protected_km2": 6243.2,
+   "pct_important_protected": 24.34,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 6,
+    "IMMA": 1,
+    "KBA": 8,
+    "MPATLAS": 1,
+    "WDPA": 18
+   },
+   "territories": {
+    "ARE": {
+     "name": "United Arab Emirates",
+     "eez_km2": 51664.2,
+     "protected_km2": 6264.7,
+     "pct_protected": 12.13
+    },
+    "none": {
+     "name": "Abu musa, Greater and Lesser Tunb",
+     "eez_km2": 6173.2,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 8914.4,
+   "fishing_hours_per_1000km2": 154.129,
+   "pressure_year": 2024
+  },
+  "ARG": {
+   "name": "Argentina",
+   "eez_km2": 1071607.2,
+   "protected_km2": 113482.6,
+   "pct_protected": 10.59,
+   "highly_protected_km2": 7436.5,
+   "pct_highly_protected": 0.69,
+   "important_km2": 651741.2,
+   "important_protected_km2": 45439.2,
+   "pct_important_protected": 6.97,
+   "pressure_level": "high",
+   "datasets": {
+    "IMMA": 11,
+    "KBA": 38,
+    "MPATLAS": 7,
+    "WDPA": 44
+   },
+   "territories": {
+    "ARG": {
+     "name": "Argentina",
+     "eez_km2": 1071607.2,
+     "protected_km2": 113482.6,
+     "pct_protected": 10.59
+    }
+   },
+   "fishing_hours": 552108.7,
+   "fishing_hours_per_1000km2": 515.216,
+   "pressure_year": 2024
+  },
+  "ATG": {
+   "name": "Antigua and Barbuda",
+   "eez_km2": 111560.1,
+   "protected_km2": 808.3,
+   "pct_protected": 0.72,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 111560.1,
+   "important_protected_km2": 808.3,
+   "pct_important_protected": 0.72,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 3,
+    "KBA": 4,
+    "MPATLAS": 1,
+    "WDPA": 15
+   },
+   "territories": {
+    "ATG": {
+     "name": "Antigua and Barbuda",
+     "eez_km2": 111560.1,
+     "protected_km2": 808.3,
+     "pct_protected": 0.72
+    }
+   },
+   "fishing_hours": 1114.5,
+   "fishing_hours_per_1000km2": 9.99,
+   "pressure_year": 2024
+  },
+  "AUS": {
+   "name": "Australia",
+   "eez_km2": 8993690.4,
+   "protected_km2": 4694308.2,
+   "pct_protected": 52.2,
+   "highly_protected_km2": 1782900.2,
+   "pct_highly_protected": 19.82,
+   "important_km2": 2121347.2,
+   "important_protected_km2": 877645.1,
+   "pct_important_protected": 41.37,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 25,
+    "KBA": 132,
+    "MPATLAS": 169,
+    "WDPA": 858
+   },
+   "territories": {
+    "AUS": {
+     "name": "Australia",
+     "eez_km2": 6873878.0,
+     "protected_km2": 2904724.4,
+     "pct_protected": 42.26
+    },
+    "CCK": {
+     "name": "Cocos Islands",
+     "eez_km2": 467439.8,
+     "protected_km2": 467073.8,
+     "pct_protected": 99.92
+    },
+    "CXR": {
+     "name": "Christmas Island",
+     "eez_km2": 327994.3,
+     "protected_km2": 277301.4,
+     "pct_protected": 84.54
+    },
+    "HMD": {
+     "name": "Heard and McDonald Islands",
+     "eez_km2": 417353.4,
+     "protected_km2": 380496.7,
+     "pct_protected": 91.17
+    },
+    "NFK": {
+     "name": "Norfolk Island",
+     "eez_km2": 430746.6,
+     "protected_km2": 188434.5,
+     "pct_protected": 43.75
+    },
+    "none": {
+     "name": "Macquarie Island",
+     "eez_km2": 476278.4,
+     "protected_km2": 476277.4,
+     "pct_protected": 100.0
+    }
+   },
+   "fishing_hours": 411099.5,
+   "fishing_hours_per_1000km2": 45.71,
+   "pressure_year": 2024
+  },
+  "BEL": {
+   "name": "Belgium",
+   "eez_km2": 3528.1,
+   "protected_km2": 1337.0,
+   "pct_protected": 37.89,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 1704.7,
+   "important_protected_km2": 319.9,
+   "pct_important_protected": 18.76,
+   "pressure_level": "high",
+   "datasets": {
+    "IMMA": 1,
+    "KBA": 4,
+    "WDPA": 29
+   },
+   "territories": {
+    "BEL": {
+     "name": "Belgium",
+     "eez_km2": 3528.1,
+     "protected_km2": 1337.0,
+     "pct_protected": 37.89
+    }
+   },
+   "fishing_hours": 40366.0,
+   "fishing_hours_per_1000km2": 11441.286,
+   "pressure_year": 2024
+  },
+  "BEN": {
+   "name": "Benin",
+   "eez_km2": 35528.4,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 2015.8,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 1
+   },
+   "territories": {
+    "BEN": {
+     "name": "Benin",
+     "eez_km2": 35528.4,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 1213.3,
+   "fishing_hours_per_1000km2": 34.15,
+   "pressure_year": 2024
+  },
+  "BGD": {
+   "name": "Bangladesh",
+   "eez_km2": 112302.6,
+   "protected_km2": 9542.8,
+   "pct_protected": 8.5,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 30821.1,
+   "important_protected_km2": 6290.8,
+   "pct_important_protected": 20.41,
+   "pressure_level": "low",
+   "datasets": {
+    "IMMA": 3,
+    "KBA": 7,
+    "WDPA": 22
+   },
+   "territories": {
+    "BGD": {
+     "name": "Bangladesh",
+     "eez_km2": 112302.6,
+     "protected_km2": 9542.8,
+     "pct_protected": 8.5
+    }
+   },
+   "fishing_hours": 5649.8,
+   "fishing_hours_per_1000km2": 50.309,
+   "pressure_year": 2024
+  },
+  "BGR": {
+   "name": "Bulgaria",
+   "eez_km2": 34752.8,
+   "protected_km2": 2800.9,
+   "pct_protected": 8.06,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 32023.2,
+   "important_protected_km2": 2725.1,
+   "pct_important_protected": 8.51,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 3,
+    "KBA": 11,
+    "WDPA": 42
+   },
+   "territories": {
+    "BGR": {
+     "name": "Bulgaria",
+     "eez_km2": 34752.8,
+     "protected_km2": 2800.9,
+     "pct_protected": 8.06
+    }
+   },
+   "fishing_hours": 62889.0,
+   "fishing_hours_per_1000km2": 1809.61,
+   "pressure_year": 2024
+  },
+  "BHR": {
+   "name": "Bahrain",
+   "eez_km2": 7515.1,
+   "protected_km2": 1330.1,
+   "pct_protected": 17.7,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 4598.7,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "high",
+   "datasets": {
+    "IMMA": 1,
+    "KBA": 4,
+    "WDPA": 6
+   },
+   "territories": {
+    "BHR": {
+     "name": "Bahrain",
+     "eez_km2": 7515.1,
+     "protected_km2": 1330.1,
+     "pct_protected": 17.7
+    }
+   },
+   "fishing_hours": 176319.0,
+   "fishing_hours_per_1000km2": 23461.963,
+   "pressure_year": 2024
+  },
+  "BHS": {
+   "name": "Bahamas",
+   "eez_km2": 619789.9,
+   "protected_km2": 47064.4,
+   "pct_protected": 7.59,
+   "highly_protected_km2": 585.6,
+   "pct_highly_protected": 0.09,
+   "important_km2": 309413.8,
+   "important_protected_km2": 37585.7,
+   "pct_important_protected": 12.15,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 2,
+    "KBA": 41,
+    "MPATLAS": 3,
+    "WDPA": 37
+   },
+   "territories": {
+    "BHS": {
+     "name": "Bahamas",
+     "eez_km2": 619789.9,
+     "protected_km2": 47064.4,
+     "pct_protected": 7.59
+    }
+   },
+   "fishing_hours": 35.7,
+   "fishing_hours_per_1000km2": 0.058,
+   "pressure_year": 2024
+  },
+  "BIH": {
+   "name": "Bosnia and Herzegovina",
+   "eez_km2": 13.0,
+   "protected_km2": 0.8,
+   "pct_protected": 5.84,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 7.9,
+   "important_protected_km2": 0.6,
+   "pct_important_protected": 7.92,
+   "pressure_level": "low",
+   "datasets": {
+    "IMMA": 1,
+    "KBA": 1,
+    "WDPA": 2
+   },
+   "territories": {
+    "BIH": {
+     "name": "Bosnia and Herzegovina",
+     "eez_km2": 13.0,
+     "protected_km2": 0.8,
+     "pct_protected": 5.84
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "BLZ": {
+   "name": "Belize",
+   "eez_km2": 34310.0,
+   "protected_km2": 7619.2,
+   "pct_protected": 22.21,
+   "highly_protected_km2": 8.2,
+   "pct_highly_protected": 0.02,
+   "important_km2": 34309.2,
+   "important_protected_km2": 7619.2,
+   "pct_important_protected": 22.21,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 4,
+    "MPATLAS": 7,
+    "WDPA": 96
+   },
+   "territories": {
+    "BLZ": {
+     "name": "Belize",
+     "eez_km2": 34310.0,
+     "protected_km2": 7619.2,
+     "pct_protected": 22.21
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "BRA": {
+   "name": "Brazil",
+   "eez_km2": 3677581.1,
+   "protected_km2": 990742.7,
+   "pct_protected": 26.94,
+   "highly_protected_km2": 116494.6,
+   "pct_highly_protected": 3.17,
+   "important_km2": 2001464.8,
+   "important_protected_km2": 416449.6,
+   "pct_important_protected": 20.81,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 7,
+    "IMMA": 20,
+    "KBA": 42,
+    "MPATLAS": 28,
+    "WDPA": 169
+   },
+   "territories": {
+    "BRA": {
+     "name": "Brazil",
+     "eez_km2": 3205100.2,
+     "protected_km2": 519337.1,
+     "pct_protected": 16.2
+    },
+    "none": {
+     "name": "Trindade",
+     "eez_km2": 472480.8,
+     "protected_km2": 471405.6,
+     "pct_protected": 99.77
+    }
+   },
+   "fishing_hours": 1096387.7,
+   "fishing_hours_per_1000km2": 298.127,
+   "pressure_year": 2024
+  },
+  "BRB": {
+   "name": "Barbados",
+   "eez_km2": 185073.4,
+   "protected_km2": 127.4,
+   "pct_protected": 0.07,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 133026.3,
+   "important_protected_km2": 28.2,
+   "pct_important_protected": 0.02,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 2,
+    "KBA": 2,
+    "MPATLAS": 2,
+    "WDPA": 4
+   },
+   "territories": {
+    "BRB": {
+     "name": "Barbados",
+     "eez_km2": 185073.4,
+     "protected_km2": 127.4,
+     "pct_protected": 0.07
+    }
+   },
+   "fishing_hours": 4639.9,
+   "fishing_hours_per_1000km2": 25.071,
+   "pressure_year": 2024
+  },
+  "BRN": {
+   "name": "Brunei",
+   "eez_km2": 43043.7,
+   "protected_km2": 148.5,
+   "pct_protected": 0.34,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 188.8,
+   "important_protected_km2": 1.1,
+   "pct_important_protected": 0.6,
+   "pressure_level": "medium",
+   "datasets": {
+    "KBA": 1,
+    "WDPA": 9
+   },
+   "territories": {
+    "BRN": {
+     "name": "Brunei",
+     "eez_km2": 43043.7,
+     "protected_km2": 148.5,
+     "pct_protected": 0.34
+    }
+   },
+   "fishing_hours": 6131.5,
+   "fishing_hours_per_1000km2": 142.448,
+   "pressure_year": 2024
+  },
+  "CAN": {
+   "name": "Canada",
+   "eez_km2": 5765552.3,
+   "protected_km2": 884491.1,
+   "pct_protected": 15.34,
+   "highly_protected_km2": 331195.6,
+   "pct_highly_protected": 5.74,
+   "important_km2": 1077187.0,
+   "important_protected_km2": 163350.6,
+   "pct_important_protected": 15.16,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 8,
+    "IMMA": 18,
+    "KBA": 172,
+    "MPATLAS": 50,
+    "WDPA": 1046
+   },
+   "territories": {
+    "CAN": {
+     "name": "Canada",
+     "eez_km2": 5765552.3,
+     "protected_km2": 884491.1,
+     "pct_protected": 15.34
+    }
+   },
+   "fishing_hours": 472522.8,
+   "fishing_hours_per_1000km2": 81.956,
+   "pressure_year": 2024
+  },
+  "CHL": {
+   "name": "Chile",
+   "eez_km2": 3668802.8,
+   "protected_km2": 1541788.9,
+   "pct_protected": 42.02,
+   "highly_protected_km2": 1292157.1,
+   "pct_highly_protected": 35.22,
+   "important_km2": 914406.7,
+   "important_protected_km2": 506615.5,
+   "pct_important_protected": 55.4,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 6,
+    "IMMA": 18,
+    "KBA": 61,
+    "MPATLAS": 12,
+    "WDPA": 72
+   },
+   "territories": {
+    "CHL": {
+     "name": "Chile",
+     "eez_km2": 2939039.5,
+     "protected_km2": 813127.8,
+     "pct_protected": 27.67
+    },
+    "none": {
+     "name": "Easter Island",
+     "eez_km2": 729763.4,
+     "protected_km2": 728661.0,
+     "pct_protected": 99.85
+    }
+   },
+   "fishing_hours": 57651.4,
+   "fishing_hours_per_1000km2": 15.714,
+   "pressure_year": 2024
+  },
+  "CHN": {
+   "name": "China",
+   "eez_km2": 1302302.8,
+   "protected_km2": 5418.6,
+   "pct_protected": 0.42,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 8521.0,
+   "important_protected_km2": 1105.6,
+   "pct_important_protected": 12.98,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 4,
+    "KBA": 63,
+    "WDPA": 17
+   },
+   "territories": {
+    "CHN": {
+     "name": "China",
+     "eez_km2": 1302302.8,
+     "protected_km2": 5418.6,
+     "pct_protected": 0.42
+    }
+   },
+   "fishing_hours": 53686749.2,
+   "fishing_hours_per_1000km2": 41224.475,
+   "pressure_year": 2024
+  },
+  "CIV": {
+   "name": "Ivory Coast",
+   "eez_km2": 171761.3,
+   "protected_km2": 2895.7,
+   "pct_protected": 1.69,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 56509.7,
+   "important_protected_km2": 828.0,
+   "pct_important_protected": 1.47,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 5,
+    "KBA": 1,
+    "WDPA": 5
+   },
+   "territories": {
+    "CIV": {
+     "name": "Ivory Coast",
+     "eez_km2": 171761.3,
+     "protected_km2": 2895.7,
+     "pct_protected": 1.69
+    }
+   },
+   "fishing_hours": 2379.2,
+   "fishing_hours_per_1000km2": 13.852,
+   "pressure_year": 2024
+  },
+  "CMR": {
+   "name": "Cameroon",
+   "eez_km2": 15142.6,
+   "protected_km2": 1679.0,
+   "pct_protected": 11.09,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 458.9,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 1,
+    "WDPA": 4
+   },
+   "territories": {
+    "CMR": {
+     "name": "Cameroon",
+     "eez_km2": 15142.6,
+     "protected_km2": 1679.0,
+     "pct_protected": 11.09
+    }
+   },
+   "fishing_hours": 13056.4,
+   "fishing_hours_per_1000km2": 862.23,
+   "pressure_year": 2024
+  },
+  "COD": {
+   "name": "Democratic Republic of the Congo",
+   "eez_km2": 13360.7,
+   "protected_km2": 32.4,
+   "pct_protected": 0.24,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 853.8,
+   "important_protected_km2": 2.9,
+   "pct_important_protected": 0.34,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "WDPA": 2
+   },
+   "territories": {
+    "COD": {
+     "name": "Democratic Republic of the Congo",
+     "eez_km2": 13360.7,
+     "protected_km2": 32.4,
+     "pct_protected": 0.24
+    }
+   },
+   "fishing_hours": 9966.2,
+   "fishing_hours_per_1000km2": 745.934,
+   "pressure_year": 2024
+  },
+  "COG": {
+   "name": "Republic of the Congo",
+   "eez_km2": 33806.7,
+   "protected_km2": 6876.5,
+   "pct_protected": 20.34,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 33122.1,
+   "important_protected_km2": 6874.4,
+   "pct_important_protected": 20.75,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 7,
+    "WDPA": 6
+   },
+   "territories": {
+    "COG": {
+     "name": "Republic of the Congo",
+     "eez_km2": 33806.7,
+     "protected_km2": 6876.5,
+     "pct_protected": 20.34
+    }
+   },
+   "fishing_hours": 10237.1,
+   "fishing_hours_per_1000km2": 302.813,
+   "pressure_year": 2024
+  },
+  "COL": {
+   "name": "Colombia",
+   "eez_km2": 728656.7,
+   "protected_km2": 314612.3,
+   "pct_protected": 43.18,
+   "highly_protected_km2": 49823.5,
+   "pct_highly_protected": 6.84,
+   "important_km2": 376920.2,
+   "important_protected_km2": 220499.0,
+   "pct_important_protected": 58.5,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 6,
+    "IMMA": 5,
+    "KBA": 16,
+    "MPATLAS": 19,
+    "WDPA": 34
+   },
+   "territories": {
+    "COL": {
+     "name": "Colombia",
+     "eez_km2": 719026.3,
+     "protected_km2": 308084.8,
+     "pct_protected": 42.85
+    },
+    "none": {
+     "name": "Bajo Nuevo Bank",
+     "eez_km2": 9630.4,
+     "protected_km2": 6527.5,
+     "pct_protected": 67.78
+    }
+   },
+   "fishing_hours": 72489.5,
+   "fishing_hours_per_1000km2": 99.484,
+   "pressure_year": 2024
+  },
+  "COM": {
+   "name": "Comores",
+   "eez_km2": 164472.4,
+   "protected_km2": 3338.9,
+   "pct_protected": 2.03,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 161284.0,
+   "important_protected_km2": 3338.9,
+   "pct_important_protected": 2.07,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 3,
+    "IMMA": 1,
+    "KBA": 14,
+    "MPATLAS": 6,
+    "WDPA": 18
+   },
+   "territories": {
+    "COM": {
+     "name": "Comores",
+     "eez_km2": 164472.4,
+     "protected_km2": 3338.9,
+     "pct_protected": 2.03
+    }
+   },
+   "fishing_hours": 109.0,
+   "fishing_hours_per_1000km2": 0.663,
+   "pressure_year": 2024
+  },
+  "CPV": {
+   "name": "Cape Verde",
+   "eez_km2": 801936.7,
+   "protected_km2": 1108.0,
+   "pct_protected": 0.14,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 24703.4,
+   "important_protected_km2": 606.5,
+   "pct_important_protected": 2.46,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 3,
+    "KBA": 20,
+    "WDPA": 22
+   },
+   "territories": {
+    "CPV": {
+     "name": "Cape Verde",
+     "eez_km2": 801936.7,
+     "protected_km2": 1108.0,
+     "pct_protected": 0.14
+    }
+   },
+   "fishing_hours": 35835.4,
+   "fishing_hours_per_1000km2": 44.686,
+   "pressure_year": 2024
+  },
+  "CRI": {
+   "name": "Costa Rica",
+   "eez_km2": 599147.1,
+   "protected_km2": 174928.4,
+   "pct_protected": 29.2,
+   "highly_protected_km2": 57103.2,
+   "pct_highly_protected": 9.53,
+   "important_km2": 450956.7,
+   "important_protected_km2": 154857.3,
+   "pct_important_protected": 34.34,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 6,
+    "KBA": 14,
+    "MPATLAS": 11,
+    "WDPA": 39
+   },
+   "territories": {
+    "CRI": {
+     "name": "Costa Rica",
+     "eez_km2": 599147.1,
+     "protected_km2": 174928.4,
+     "pct_protected": 29.2
+    }
+   },
+   "fishing_hours": 1504.6,
+   "fishing_hours_per_1000km2": 2.511,
+   "pressure_year": 2024
+  },
+  "CUB": {
+   "name": "Cuba",
+   "eez_km2": 352265.9,
+   "protected_km2": 14117.2,
+   "pct_protected": 4.01,
+   "highly_protected_km2": 1901.9,
+   "pct_highly_protected": 0.54,
+   "important_km2": 87906.4,
+   "important_protected_km2": 9258.2,
+   "pct_important_protected": 10.53,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 4,
+    "KBA": 23,
+    "MPATLAS": 3,
+    "WDPA": 97
+   },
+   "territories": {
+    "CUB": {
+     "name": "Cuba",
+     "eez_km2": 352265.9,
+     "protected_km2": 14117.2,
+     "pct_protected": 4.01
+    }
+   },
+   "fishing_hours": 43.0,
+   "fishing_hours_per_1000km2": 0.122,
+   "pressure_year": 2024
+  },
+  "CYP": {
+   "name": "Cyprus",
+   "eez_km2": 98453.3,
+   "protected_km2": 8469.7,
+   "pct_protected": 8.6,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 16382.2,
+   "important_protected_km2": 210.9,
+   "pct_important_protected": 1.29,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 3,
+    "IMMA": 3,
+    "KBA": 7,
+    "WDPA": 27
+   },
+   "territories": {
+    "CYP": {
+     "name": "Cyprus",
+     "eez_km2": 98453.3,
+     "protected_km2": 8469.7,
+     "pct_protected": 8.6
+    }
+   },
+   "fishing_hours": 27663.6,
+   "fishing_hours_per_1000km2": 280.982,
+   "pressure_year": 2024
+  },
+  "DEU": {
+   "name": "Germany",
+   "eez_km2": 56837.7,
+   "protected_km2": 25777.1,
+   "pct_protected": 45.35,
+   "highly_protected_km2": 4316.1,
+   "pct_highly_protected": 7.59,
+   "important_km2": 37649.1,
+   "important_protected_km2": 25324.8,
+   "pct_important_protected": 67.27,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 6,
+    "KBA": 57,
+    "MPATLAS": 11,
+    "WDPA": 248
+   },
+   "territories": {
+    "DEU": {
+     "name": "Germany",
+     "eez_km2": 56837.7,
+     "protected_km2": 25777.1,
+     "pct_protected": 45.35
+    }
+   },
+   "fishing_hours": 162600.8,
+   "fishing_hours_per_1000km2": 2860.791,
+   "pressure_year": 2024
+  },
+  "DJI": {
+   "name": "Djibouti",
+   "eez_km2": 7223.4,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 129.8,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 2,
+    "WDPA": 4
+   },
+   "territories": {
+    "DJI": {
+     "name": "Djibouti",
+     "eez_km2": 7223.4,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "DMA": {
+   "name": "Dominica",
+   "eez_km2": 28585.8,
+   "protected_km2": 80.9,
+   "pct_protected": 0.28,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 15324.7,
+   "important_protected_km2": 38.9,
+   "pct_important_protected": 0.25,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 3,
+    "KBA": 2,
+    "MPATLAS": 2,
+    "WDPA": 5
+   },
+   "territories": {
+    "DMA": {
+     "name": "Dominica",
+     "eez_km2": 28585.8,
+     "protected_km2": 80.9,
+     "pct_protected": 0.28
+    }
+   },
+   "fishing_hours": 503.5,
+   "fishing_hours_per_1000km2": 17.614,
+   "pressure_year": 2024
+  },
+  "DNK": {
+   "name": "Denmark",
+   "eez_km2": 2641556.3,
+   "protected_km2": 35620.6,
+   "pct_protected": 1.35,
+   "highly_protected_km2": 220.4,
+   "pct_highly_protected": 0.01,
+   "important_km2": 441886.9,
+   "important_protected_km2": 27824.2,
+   "pct_important_protected": 6.3,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 6,
+    "IMMA": 7,
+    "KBA": 116,
+    "MPATLAS": 9,
+    "WDPA": 371
+   },
+   "territories": {
+    "DNK": {
+     "name": "Denmark",
+     "eez_km2": 104091.6,
+     "protected_km2": 28053.1,
+     "pct_protected": 26.95
+    },
+    "FRO": {
+     "name": "Faeroe",
+     "eez_km2": 266919.9,
+     "protected_km2": 722.2,
+     "pct_protected": 0.27
+    },
+    "GRL": {
+     "name": "Greenland",
+     "eez_km2": 2270544.9,
+     "protected_km2": 6845.3,
+     "pct_protected": 0.3
+    }
+   },
+   "fishing_hours": 794955.0,
+   "fishing_hours_per_1000km2": 300.942,
+   "pressure_year": 2024
+  },
+  "DOM": {
+   "name": "Dominican Republic",
+   "eez_km2": 363807.9,
+   "protected_km2": 132307.6,
+   "pct_protected": 36.37,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 171843.1,
+   "important_protected_km2": 67817.5,
+   "pct_important_protected": 39.46,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 3,
+    "IMMA": 3,
+    "KBA": 10,
+    "MPATLAS": 9,
+    "WDPA": 33
+   },
+   "territories": {
+    "DOM": {
+     "name": "Dominican Republic",
+     "eez_km2": 363807.9,
+     "protected_km2": 132307.6,
+     "pct_protected": 36.37
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "DZA": {
+   "name": "Algeria",
+   "eez_km2": 131184.4,
+   "protected_km2": 74.2,
+   "pct_protected": 0.06,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 3442.3,
+   "important_protected_km2": 3.6,
+   "pct_important_protected": 0.1,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 2,
+    "KBA": 11,
+    "WDPA": 5
+   },
+   "territories": {
+    "DZA": {
+     "name": "Algeria",
+     "eez_km2": 131184.4,
+     "protected_km2": 74.2,
+     "pct_protected": 0.06
+    }
+   },
+   "fishing_hours": 402.8,
+   "fishing_hours_per_1000km2": 3.07,
+   "pressure_year": 2024
+  },
+  "ECU": {
+   "name": "Ecuador",
+   "eez_km2": 1096360.6,
+   "protected_km2": 220444.7,
+   "pct_protected": 20.11,
+   "highly_protected_km2": 168545.3,
+   "pct_highly_protected": 15.37,
+   "important_km2": 878863.1,
+   "important_protected_km2": 215134.9,
+   "pct_important_protected": 24.48,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 6,
+    "IMMA": 2,
+    "KBA": 14,
+    "MPATLAS": 9,
+    "WDPA": 31
+   },
+   "territories": {
+    "ECU": {
+     "name": "Ecuador",
+     "eez_km2": 254928.8,
+     "protected_km2": 11912.3,
+     "pct_protected": 4.67
+    },
+    "none": {
+     "name": "Galapagos",
+     "eez_km2": 841431.8,
+     "protected_km2": 208532.4,
+     "pct_protected": 24.78
+    }
+   },
+   "fishing_hours": 42814.2,
+   "fishing_hours_per_1000km2": 39.051,
+   "pressure_year": 2024
+  },
+  "EGY": {
+   "name": "Egypt",
+   "eez_km2": 251031.6,
+   "protected_km2": 8189.8,
+   "pct_protected": 3.26,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 98481.7,
+   "important_protected_km2": 7545.7,
+   "pct_important_protected": 7.66,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 2,
+    "KBA": 16,
+    "MPATLAS": 1,
+    "WDPA": 12
+   },
+   "territories": {
+    "EGY": {
+     "name": "Egypt",
+     "eez_km2": 251031.6,
+     "protected_km2": 8189.8,
+     "pct_protected": 3.26
+    }
+   },
+   "fishing_hours": 4838.0,
+   "fishing_hours_per_1000km2": 19.272,
+   "pressure_year": 2024
+  },
+  "ERI": {
+   "name": "Eritrea",
+   "eez_km2": 78353.6,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 78228.1,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 3,
+    "KBA": 4,
+    "WDPA": 5
+   },
+   "territories": {
+    "ERI": {
+     "name": "Eritrea",
+     "eez_km2": 78108.6,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    },
+    "none": {
+     "name": "Doumeira Islands",
+     "eez_km2": 245.0,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "ESH": {
+   "name": "Western Sahara",
+   "eez_km2": 284063.7,
+   "protected_km2": 183.8,
+   "pct_protected": 0.06,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 23014.0,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 3,
+    "IMMA": 2,
+    "KBA": 5,
+    "MPATLAS": 1,
+    "WDPA": 1
+   },
+   "territories": {
+    "ESH": {
+     "name": "Western Sahara",
+     "eez_km2": 284063.7,
+     "protected_km2": 183.8,
+     "pct_protected": 0.06
+    }
+   },
+   "fishing_hours": 150469.2,
+   "fishing_hours_per_1000km2": 529.702,
+   "pressure_year": 2024
+  },
+  "ESP": {
+   "name": "Spain",
+   "eez_km2": 1007679.2,
+   "protected_km2": 226518.7,
+   "pct_protected": 22.48,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 643812.0,
+   "important_protected_km2": 202293.5,
+   "pct_important_protected": 31.42,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 6,
+    "IMMA": 11,
+    "KBA": 113,
+    "MPATLAS": 12,
+    "WDPA": 493
+   },
+   "territories": {
+    "ESP": {
+     "name": "Spain",
+     "eez_km2": 561682.2,
+     "protected_km2": 127105.7,
+     "pct_protected": 22.63
+    },
+    "none": {
+     "name": "Alhucemas Islands",
+     "eez_km2": 445997.0,
+     "protected_km2": 99413.0,
+     "pct_protected": 22.29
+    }
+   },
+   "fishing_hours": 1205828.5,
+   "fishing_hours_per_1000km2": 1196.639,
+   "pressure_year": 2024
+  },
+  "EST": {
+   "name": "Estonia",
+   "eez_km2": 36442.3,
+   "protected_km2": 7004.9,
+   "pct_protected": 19.22,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 12286.8,
+   "important_protected_km2": 6399.3,
+   "pct_important_protected": 52.08,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 2,
+    "KBA": 24,
+    "WDPA": 249
+   },
+   "territories": {
+    "EST": {
+     "name": "Estonia",
+     "eez_km2": 36442.3,
+     "protected_km2": 7004.9,
+     "pct_protected": 19.22
+    }
+   },
+   "fishing_hours": 20066.7,
+   "fishing_hours_per_1000km2": 550.643,
+   "pressure_year": 2024
+  },
+  "FIN": {
+   "name": "Finland",
+   "eez_km2": 81003.3,
+   "protected_km2": 9690.1,
+   "pct_protected": 11.96,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 48489.9,
+   "important_protected_km2": 8385.5,
+   "pct_important_protected": 17.29,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 2,
+    "KBA": 31,
+    "WDPA": 778
+   },
+   "territories": {
+    "FIN": {
+     "name": "Finland",
+     "eez_km2": 81003.3,
+     "protected_km2": 9690.1,
+     "pct_protected": 11.96
+    }
+   },
+   "fishing_hours": 34046.5,
+   "fishing_hours_per_1000km2": 420.31,
+   "pressure_year": 2024
+  },
+  "FJI": {
+   "name": "Fiji",
+   "eez_km2": 1295379.1,
+   "protected_km2": 12014.0,
+   "pct_protected": 0.93,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 351369.6,
+   "important_protected_km2": 6123.1,
+   "pct_important_protected": 1.74,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 2,
+    "KBA": 19,
+    "MPATLAS": 1,
+    "WDPA": 107
+   },
+   "territories": {
+    "FJI": {
+     "name": "Fiji",
+     "eez_km2": 1295379.1,
+     "protected_km2": 12014.0,
+     "pct_protected": 0.93
+    }
+   },
+   "fishing_hours": 85871.4,
+   "fishing_hours_per_1000km2": 66.291,
+   "pressure_year": 2024
+  },
+  "FRA": {
+   "name": "France",
+   "eez_km2": 10063435.4,
+   "protected_km2": 7890598.3,
+   "pct_protected": 78.41,
+   "highly_protected_km2": 256559.0,
+   "pct_highly_protected": 2.55,
+   "important_km2": 3462030.5,
+   "important_protected_km2": 2160552.7,
+   "pct_important_protected": 62.41,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 17,
+    "IMMA": 33,
+    "KBA": 203,
+    "MPATLAS": 48,
+    "WDPA": 734
+   },
+   "territories": {
+    "ATF": {
+     "name": "Amsterdam and Saint Paul Islands",
+     "eez_km2": 1949832.2,
+     "protected_km2": 1639132.0,
+     "pct_protected": 84.07
+    },
+    "BLM": {
+     "name": "Saint-Barth\u00e9lemy",
+     "eez_km2": 4179.0,
+     "protected_km2": 4173.7,
+     "pct_protected": 99.87
+    },
+    "FRA": {
+     "name": "France",
+     "eez_km2": 350934.7,
+     "protected_km2": 166918.1,
+     "pct_protected": 47.56
+    },
+    "GLP": {
+     "name": "Guadeloupe",
+     "eez_km2": 90857.3,
+     "protected_km2": 90452.6,
+     "pct_protected": 99.55
+    },
+    "GUF": {
+     "name": "French Guiana",
+     "eez_km2": 131317.7,
+     "protected_km2": 839.3,
+     "pct_protected": 0.64
+    },
+    "MAF": {
+     "name": "Collectivity of Saint Martin",
+     "eez_km2": 1099.4,
+     "protected_km2": 1096.2,
+     "pct_protected": 99.71
+    },
+    "MTQ": {
+     "name": "Martinique",
+     "eez_km2": 47605.2,
+     "protected_km2": 47593.9,
+     "pct_protected": 99.98
+    },
+    "MYT": {
+     "name": "Mayotte",
+     "eez_km2": 66742.2,
+     "protected_km2": 65692.8,
+     "pct_protected": 98.43
+    },
+    "NCL": {
+     "name": "New Caledonia",
+     "eez_km2": 1175926.5,
+     "protected_km2": 1118428.9,
+     "pct_protected": 95.11
+    },
+    "PYF": {
+     "name": "French Polynesia",
+     "eez_km2": 4768421.6,
+     "protected_km2": 4566602.9,
+     "pct_protected": 95.77
+    },
+    "REU": {
+     "name": "R\u00e9union",
+     "eez_km2": 315408.2,
+     "protected_km2": 34.1,
+     "pct_protected": 0.01
+    },
+    "SPM": {
+     "name": "Saint-Pierre and Miquelon",
+     "eez_km2": 12413.8,
+     "protected_km2": 9.1,
+     "pct_protected": 0.07
+    },
+    "WLF": {
+     "name": "Wallis and Futuna",
+     "eez_km2": 250617.7,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    },
+    "none": {
+     "name": "Clipperton Island",
+     "eez_km2": 898079.8,
+     "protected_km2": 189624.7,
+     "pct_protected": 21.11
+    }
+   },
+   "fishing_hours": 1480109.9,
+   "fishing_hours_per_1000km2": 147.078,
+   "pressure_year": 2024
+  },
+  "FSM": {
+   "name": "Micronesia",
+   "eez_km2": 3007701.2,
+   "protected_km2": 574.7,
+   "pct_protected": 0.02,
+   "highly_protected_km2": 19.4,
+   "pct_highly_protected": 0.0,
+   "important_km2": 263295.3,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 30,
+    "MPATLAS": 3,
+    "WDPA": 6
+   },
+   "territories": {
+    "FSM": {
+     "name": "Micronesia",
+     "eez_km2": 3007701.2,
+     "protected_km2": 574.7,
+     "pct_protected": 0.02
+    }
+   },
+   "fishing_hours": 89886.0,
+   "fishing_hours_per_1000km2": 29.885,
+   "pressure_year": 2024
+  },
+  "GAB": {
+   "name": "Gabon",
+   "eez_km2": 201753.6,
+   "protected_km2": 51558.0,
+   "pct_protected": 25.55,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 200639.9,
+   "important_protected_km2": 51512.6,
+   "pct_important_protected": 25.67,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 3,
+    "KBA": 15,
+    "WDPA": 29
+   },
+   "territories": {
+    "GAB": {
+     "name": "Gabon",
+     "eez_km2": 201753.6,
+     "protected_km2": 51558.0,
+     "pct_protected": 25.55
+    }
+   },
+   "fishing_hours": 27467.4,
+   "fishing_hours_per_1000km2": 136.143,
+   "pressure_year": 2024
+  },
+  "GBR": {
+   "name": "United Kingdom",
+   "eez_km2": 5882145.6,
+   "protected_km2": 4095343.4,
+   "pct_protected": 69.62,
+   "highly_protected_km2": 2511845.7,
+   "pct_highly_protected": 42.7,
+   "important_km2": 2273625.7,
+   "important_protected_km2": 1237775.3,
+   "pct_important_protected": 54.44,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 33,
+    "KBA": 202,
+    "MPATLAS": 38,
+    "WDPA": 1787
+   },
+   "territories": {
+    "AIA": {
+     "name": "Anguilla",
+     "eez_km2": 90154.4,
+     "protected_km2": 88.2,
+     "pct_protected": 0.1
+    },
+    "BMU": {
+     "name": "Bermuda",
+     "eez_km2": 464389.2,
+     "protected_km2": 0.3,
+     "pct_protected": 0.0
+    },
+    "CYM": {
+     "name": "Cayman Islands",
+     "eez_km2": 118398.4,
+     "protected_km2": 90.7,
+     "pct_protected": 0.08
+    },
+    "FLK": {
+     "name": "Falkland / Malvinas Islands",
+     "eez_km2": 549932.3,
+     "protected_km2": 39193.3,
+     "pct_protected": 7.13
+    },
+    "GBR": {
+     "name": "United Kingdom",
+     "eez_km2": 735596.5,
+     "protected_km2": 325801.6,
+     "pct_protected": 44.29
+    },
+    "GGY": {
+     "name": "Guernsey",
+     "eez_km2": 3680.3,
+     "protected_km2": 31.1,
+     "pct_protected": 0.85
+    },
+    "GIB": {
+     "name": "Gibraltar",
+     "eez_km2": 388.3,
+     "protected_km2": 170.3,
+     "pct_protected": 43.85
+    },
+    "IMN": {
+     "name": "Isle of Man",
+     "eez_km2": 3960.6,
+     "protected_km2": 431.8,
+     "pct_protected": 10.9
+    },
+    "JEY": {
+     "name": "Jersey",
+     "eez_km2": 2331.8,
+     "protected_km2": 231.6,
+     "pct_protected": 9.93
+    },
+    "MSR": {
+     "name": "Montserrat",
+     "eez_km2": 7190.1,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    },
+    "PCN": {
+     "name": "Pitcairn",
+     "eez_km2": 842344.8,
+     "protected_km2": 840749.3,
+     "pct_protected": 99.81
+    },
+    "SGS": {
+     "name": "South Georgia and the South Sandwich Islands",
+     "eez_km2": 1237779.5,
+     "protected_km2": 1237266.5,
+     "pct_protected": 99.96
+    },
+    "SHN": {
+     "name": "Ascension",
+     "eez_km2": 1653388.0,
+     "protected_km2": 1651139.8,
+     "pct_protected": 99.86
+    },
+    "TCA": {
+     "name": "Turks and Caicos Islands",
+     "eez_km2": 91028.3,
+     "protected_km2": 145.6,
+     "pct_protected": 0.16
+    },
+    "VGB": {
+     "name": "British Virgin Islands",
+     "eez_km2": 81583.1,
+     "protected_km2": 3.3,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 1816765.2,
+   "fishing_hours_per_1000km2": 308.861,
+   "pressure_year": 2024
+  },
+  "GEO": {
+   "name": "Georgia",
+   "eez_km2": 22951.9,
+   "protected_km2": 195.2,
+   "pct_protected": 0.85,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 3594.6,
+   "important_protected_km2": 195.1,
+   "pct_important_protected": 5.43,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 2,
+    "KBA": 8,
+    "WDPA": 4
+   },
+   "territories": {
+    "GEO": {
+     "name": "Georgia",
+     "eez_km2": 22951.9,
+     "protected_km2": 195.2,
+     "pct_protected": 0.85
+    }
+   },
+   "fishing_hours": 9318.7,
+   "fishing_hours_per_1000km2": 406.01,
+   "pressure_year": 2024
+  },
+  "GHA": {
+   "name": "Ghana",
+   "eez_km2": 227471.4,
+   "protected_km2": 690.2,
+   "pct_protected": 0.3,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 270.5,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "medium",
+   "datasets": {
+    "KBA": 4,
+    "MPATLAS": 1,
+    "WDPA": 1
+   },
+   "territories": {
+    "GHA": {
+     "name": "Ghana",
+     "eez_km2": 227471.4,
+     "protected_km2": 690.2,
+     "pct_protected": 0.3
+    }
+   },
+   "fishing_hours": 69261.0,
+   "fishing_hours_per_1000km2": 304.482,
+   "pressure_year": 2024
+  },
+  "GIN": {
+   "name": "Guinea",
+   "eez_km2": 102165.3,
+   "protected_km2": 386.4,
+   "pct_protected": 0.38,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 101890.6,
+   "important_protected_km2": 376.3,
+   "pct_important_protected": 0.37,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 5,
+    "WDPA": 4
+   },
+   "territories": {
+    "GIN": {
+     "name": "Guinea",
+     "eez_km2": 102165.3,
+     "protected_km2": 386.4,
+     "pct_protected": 0.38
+    }
+   },
+   "fishing_hours": 116325.6,
+   "fishing_hours_per_1000km2": 1138.602,
+   "pressure_year": 2024
+  },
+  "GMB": {
+   "name": "Gambia",
+   "eez_km2": 22956.8,
+   "protected_km2": 165.4,
+   "pct_protected": 0.72,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 21547.0,
+   "important_protected_km2": 150.8,
+   "pct_important_protected": 0.7,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 5,
+    "WDPA": 12
+   },
+   "territories": {
+    "GMB": {
+     "name": "Gambia",
+     "eez_km2": 22956.8,
+     "protected_km2": 165.4,
+     "pct_protected": 0.72
+    }
+   },
+   "fishing_hours": 25935.6,
+   "fishing_hours_per_1000km2": 1129.757,
+   "pressure_year": 2024
+  },
+  "GNB": {
+   "name": "Guinea-Bissau",
+   "eez_km2": 106745.9,
+   "protected_km2": 9211.3,
+   "pct_protected": 8.63,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 106496.3,
+   "important_protected_km2": 9162.4,
+   "pct_important_protected": 8.6,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 9,
+    "WDPA": 11
+   },
+   "territories": {
+    "GNB": {
+     "name": "Guinea-Bissau",
+     "eez_km2": 106745.9,
+     "protected_km2": 9211.3,
+     "pct_protected": 8.63
+    }
+   },
+   "fishing_hours": 212101.5,
+   "fishing_hours_per_1000km2": 1986.976,
+   "pressure_year": 2024
+  },
+  "GNQ": {
+   "name": "Equatorial Guinea",
+   "eez_km2": 304132.0,
+   "protected_km2": 801.4,
+   "pct_protected": 0.26,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 242994.5,
+   "important_protected_km2": 629.7,
+   "pct_important_protected": 0.26,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 5,
+    "WDPA": 9
+   },
+   "territories": {
+    "GNQ": {
+     "name": "Equatorial Guinea",
+     "eez_km2": 304132.0,
+     "protected_km2": 801.4,
+     "pct_protected": 0.26
+    }
+   },
+   "fishing_hours": 24.6,
+   "fishing_hours_per_1000km2": 0.081,
+   "pressure_year": 2024
+  },
+  "GRC": {
+   "name": "Greece",
+   "eez_km2": 482900.0,
+   "protected_km2": 21977.4,
+   "pct_protected": 4.55,
+   "highly_protected_km2": 433.6,
+   "pct_highly_protected": 0.09,
+   "important_km2": 241133.9,
+   "important_protected_km2": 20124.1,
+   "pct_important_protected": 8.35,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 8,
+    "KBA": 106,
+    "MPATLAS": 49,
+    "WDPA": 228
+   },
+   "territories": {
+    "GRC": {
+     "name": "Greece",
+     "eez_km2": 482900.0,
+     "protected_km2": 21977.4,
+     "pct_protected": 4.55
+    }
+   },
+   "fishing_hours": 292482.8,
+   "fishing_hours_per_1000km2": 605.68,
+   "pressure_year": 2024
+  },
+  "GRD": {
+   "name": "Grenada",
+   "eez_km2": 25576.6,
+   "protected_km2": 26.6,
+   "pct_protected": 0.1,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 13318.0,
+   "important_protected_km2": 26.6,
+   "pct_important_protected": 0.2,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 3,
+    "KBA": 1,
+    "WDPA": 18
+   },
+   "territories": {
+    "GRD": {
+     "name": "Grenada",
+     "eez_km2": 25576.6,
+     "protected_km2": 26.6,
+     "pct_protected": 0.1
+    }
+   },
+   "fishing_hours": 5663.1,
+   "fishing_hours_per_1000km2": 221.417,
+   "pressure_year": 2024
+  },
+  "GTM": {
+   "name": "Guatemala",
+   "eez_km2": 110643.1,
+   "protected_km2": 1072.6,
+   "pct_protected": 0.97,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 51570.5,
+   "important_protected_km2": 1065.8,
+   "pct_important_protected": 2.07,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 4,
+    "KBA": 5,
+    "WDPA": 6
+   },
+   "territories": {
+    "GTM": {
+     "name": "Guatemala",
+     "eez_km2": 110643.1,
+     "protected_km2": 1072.6,
+     "pct_protected": 0.97
+    }
+   },
+   "fishing_hours": 36.2,
+   "fishing_hours_per_1000km2": 0.327,
+   "pressure_year": 2024
+  },
+  "GUY": {
+   "name": "Guyana",
+   "eez_km2": 138643.9,
+   "protected_km2": 6.2,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 136352.0,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 1,
+    "WDPA": 1
+   },
+   "territories": {
+    "GUY": {
+     "name": "Guyana",
+     "eez_km2": 138643.9,
+     "protected_km2": 6.2,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 26171.3,
+   "fishing_hours_per_1000km2": 188.766,
+   "pressure_year": 2024
+  },
+  "HND": {
+   "name": "Honduras",
+   "eez_km2": 210610.3,
+   "protected_km2": 9825.9,
+   "pct_protected": 4.67,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 121442.2,
+   "important_protected_km2": 9677.4,
+   "pct_important_protected": 7.97,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 2,
+    "KBA": 11,
+    "MPATLAS": 2,
+    "WDPA": 31
+   },
+   "territories": {
+    "HND": {
+     "name": "Honduras",
+     "eez_km2": 210610.3,
+     "protected_km2": 9825.9,
+     "pct_protected": 4.67
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "HRV": {
+   "name": "Croatia",
+   "eez_km2": 55264.5,
+   "protected_km2": 4948.6,
+   "pct_protected": 8.95,
+   "highly_protected_km2": 22.7,
+   "pct_highly_protected": 0.04,
+   "important_km2": 42379.6,
+   "important_protected_km2": 4874.5,
+   "pct_important_protected": 11.5,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 3,
+    "IMMA": 1,
+    "KBA": 31,
+    "MPATLAS": 4,
+    "WDPA": 258
+   },
+   "territories": {
+    "HRV": {
+     "name": "Croatia",
+     "eez_km2": 55264.5,
+     "protected_km2": 4948.6,
+     "pct_protected": 8.95
+    }
+   },
+   "fishing_hours": 301770.4,
+   "fishing_hours_per_1000km2": 5460.475,
+   "pressure_year": 2024
+  },
+  "HTI": {
+   "name": "Haiti",
+   "eez_km2": 117388.7,
+   "protected_km2": 3271.1,
+   "pct_protected": 2.79,
+   "highly_protected_km2": 1468.4,
+   "pct_highly_protected": 1.25,
+   "important_km2": 16440.1,
+   "important_protected_km2": 2628.3,
+   "pct_important_protected": 15.99,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 16,
+    "MPATLAS": 1,
+    "WDPA": 9
+   },
+   "territories": {
+    "HTI": {
+     "name": "Haiti",
+     "eez_km2": 103497.9,
+     "protected_km2": 1802.7,
+     "pct_protected": 1.74
+    },
+    "none": {
+     "name": "Navassa Island",
+     "eez_km2": 13890.8,
+     "protected_km2": 1468.4,
+     "pct_protected": 10.57
+    }
+   },
+   "fishing_hours": 12.2,
+   "fishing_hours_per_1000km2": 0.104,
+   "pressure_year": 2024
+  },
+  "IDN": {
+   "name": "Indonesia",
+   "eez_km2": 6019014.3,
+   "protected_km2": 315965.6,
+   "pct_protected": 5.25,
+   "highly_protected_km2": 2097.0,
+   "pct_highly_protected": 0.03,
+   "important_km2": 1438186.5,
+   "important_protected_km2": 124017.1,
+   "pct_important_protected": 8.62,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 9,
+    "IMMA": 12,
+    "KBA": 243,
+    "MPATLAS": 12,
+    "WDPA": 440
+   },
+   "territories": {
+    "IDN": {
+     "name": "Indonesia",
+     "eez_km2": 6019014.3,
+     "protected_km2": 315965.6,
+     "pct_protected": 5.25
+    }
+   },
+   "fishing_hours": 1973096.8,
+   "fishing_hours_per_1000km2": 327.811,
+   "pressure_year": 2024
+  },
+  "IND": {
+   "name": "India",
+   "eez_km2": 2323847.4,
+   "protected_km2": 11828.4,
+   "pct_protected": 0.51,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 655025.9,
+   "important_protected_km2": 8654.8,
+   "pct_important_protected": 1.32,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 11,
+    "KBA": 39,
+    "WDPA": 268
+   },
+   "territories": {
+    "IND": {
+     "name": "India",
+     "eez_km2": 1659507.1,
+     "protected_km2": 11812.9,
+     "pct_protected": 0.71
+    },
+    "none": {
+     "name": "Andaman and Nicobar",
+     "eez_km2": 664340.3,
+     "protected_km2": 15.5,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 528603.4,
+   "fishing_hours_per_1000km2": 227.469,
+   "pressure_year": 2024
+  },
+  "IRL": {
+   "name": "Ireland",
+   "eez_km2": 427961.7,
+   "protected_km2": 15104.8,
+   "pct_protected": 3.53,
+   "highly_protected_km2": 6.7,
+   "pct_highly_protected": 0.0,
+   "important_km2": 224261.4,
+   "important_protected_km2": 9358.8,
+   "pct_important_protected": 4.17,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 10,
+    "KBA": 60,
+    "MPATLAS": 222,
+    "WDPA": 262
+   },
+   "territories": {
+    "IRL": {
+     "name": "Ireland",
+     "eez_km2": 427961.7,
+     "protected_km2": 15104.8,
+     "pct_protected": 3.53
+    }
+   },
+   "fishing_hours": 491699.3,
+   "fishing_hours_per_1000km2": 1148.933,
+   "pressure_year": 2024
+  },
+  "IRN": {
+   "name": "Iran",
+   "eez_km2": 157597.3,
+   "protected_km2": 1010.1,
+   "pct_protected": 0.64,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 49306.9,
+   "important_protected_km2": 951.4,
+   "pct_important_protected": 1.93,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 2,
+    "KBA": 17,
+    "WDPA": 15
+   },
+   "territories": {
+    "IRN": {
+     "name": "Iran",
+     "eez_km2": 157597.3,
+     "protected_km2": 1010.1,
+     "pct_protected": 0.64
+    }
+   },
+   "fishing_hours": 182660.0,
+   "fishing_hours_per_1000km2": 1159.03,
+   "pressure_year": 2024
+  },
+  "IRQ": {
+   "name": "Iraq",
+   "eez_km2": 1369.5,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 725.9,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 3
+   },
+   "territories": {
+    "IRQ": {
+     "name": "Iraq",
+     "eez_km2": 1369.5,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 43584.1,
+   "fishing_hours_per_1000km2": 31824.827,
+   "pressure_year": 2024
+  },
+  "ISL": {
+   "name": "Iceland",
+   "eez_km2": 808675.2,
+   "protected_km2": 734.6,
+   "pct_protected": 0.09,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 276405.5,
+   "important_protected_km2": 400.2,
+   "pct_important_protected": 0.14,
+   "pressure_level": "high",
+   "datasets": {
+    "IMMA": 1,
+    "KBA": 32,
+    "WDPA": 49
+   },
+   "territories": {
+    "ISL": {
+     "name": "Iceland",
+     "eez_km2": 808675.2,
+     "protected_km2": 734.6,
+     "pct_protected": 0.09
+    }
+   },
+   "fishing_hours": 452765.1,
+   "fishing_hours_per_1000km2": 559.885,
+   "pressure_year": 2024
+  },
+  "ISR": {
+   "name": "Israel",
+   "eez_km2": 25955.6,
+   "protected_km2": 153.4,
+   "pct_protected": 0.59,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 12230.3,
+   "important_protected_km2": 150.5,
+   "pct_important_protected": 1.23,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 1,
+    "KBA": 1,
+    "WDPA": 13
+   },
+   "territories": {
+    "ISR": {
+     "name": "Israel",
+     "eez_km2": 25955.6,
+     "protected_km2": 153.4,
+     "pct_protected": 0.59
+    }
+   },
+   "fishing_hours": 7338.4,
+   "fishing_hours_per_1000km2": 282.729,
+   "pressure_year": 2024
+  },
+  "ITA": {
+   "name": "Italy",
+   "eez_km2": 536484.9,
+   "protected_km2": 58393.2,
+   "pct_protected": 10.88,
+   "highly_protected_km2": 104.8,
+   "pct_highly_protected": 0.02,
+   "important_km2": 187159.8,
+   "important_protected_km2": 53735.5,
+   "pct_important_protected": 28.71,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 6,
+    "IMMA": 6,
+    "KBA": 55,
+    "MPATLAS": 12,
+    "WDPA": 419
+   },
+   "territories": {
+    "ITA": {
+     "name": "Italy",
+     "eez_km2": 536484.9,
+     "protected_km2": 58393.2,
+     "pct_protected": 10.88
+    }
+   },
+   "fishing_hours": 1742973.8,
+   "fishing_hours_per_1000km2": 3248.878,
+   "pressure_year": 2024
+  },
+  "JAM": {
+   "name": "Jamaica",
+   "eez_km2": 272300.8,
+   "protected_km2": 1880.0,
+   "pct_protected": 0.69,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 66091.7,
+   "important_protected_km2": 1499.6,
+   "pct_important_protected": 2.27,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 8,
+    "MPATLAS": 3,
+    "WDPA": 28
+   },
+   "territories": {
+    "JAM": {
+     "name": "Jamaica",
+     "eez_km2": 272300.8,
+     "protected_km2": 1880.0,
+     "pct_protected": 0.69
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "JOR": {
+   "name": "Jordan",
+   "eez_km2": 97.1,
+   "protected_km2": 3.2,
+   "pct_protected": 3.34,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 0.0,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": null,
+   "pressure_level": "low",
+   "datasets": {
+    "MPATLAS": 1,
+    "WDPA": 1
+   },
+   "territories": {
+    "JOR": {
+     "name": "Jordan",
+     "eez_km2": 97.1,
+     "protected_km2": 3.2,
+     "pct_protected": 3.34
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "JPN": {
+   "name": "Japan",
+   "eez_km2": 4281407.6,
+   "protected_km2": 322883.8,
+   "pct_protected": 7.54,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 1179309.9,
+   "important_protected_km2": 167551.4,
+   "pct_important_protected": 14.21,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 19,
+    "KBA": 127,
+    "MPATLAS": 4,
+    "WDPA": 513
+   },
+   "territories": {
+    "JPN": {
+     "name": "Japan",
+     "eez_km2": 4066396.6,
+     "protected_km2": 321811.1,
+     "pct_protected": 7.91
+    },
+    "none": {
+     "name": "Kuril Islands",
+     "eez_km2": 215011.1,
+     "protected_km2": 1072.7,
+     "pct_protected": 0.5
+    }
+   },
+   "fishing_hours": 2819881.8,
+   "fishing_hours_per_1000km2": 658.634,
+   "pressure_year": 2024
+  },
+  "KEN": {
+   "name": "Kenya",
+   "eez_km2": 123962.6,
+   "protected_km2": 881.3,
+   "pct_protected": 0.71,
+   "highly_protected_km2": 252.3,
+   "pct_highly_protected": 0.2,
+   "important_km2": 28859.3,
+   "important_protected_km2": 597.8,
+   "pct_important_protected": 2.07,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 3,
+    "IMMA": 4,
+    "KBA": 6,
+    "MPATLAS": 12,
+    "WDPA": 10
+   },
+   "territories": {
+    "KEN": {
+     "name": "Kenya",
+     "eez_km2": 123962.6,
+     "protected_km2": 881.3,
+     "pct_protected": 0.71
+    }
+   },
+   "fishing_hours": 5437.8,
+   "fishing_hours_per_1000km2": 43.866,
+   "pressure_year": 2024
+  },
+  "KHM": {
+   "name": "Cambodia",
+   "eez_km2": 48697.2,
+   "protected_km2": 919.7,
+   "pct_protected": 1.89,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 1843.0,
+   "important_protected_km2": 720.7,
+   "pct_important_protected": 39.11,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 8,
+    "WDPA": 5
+   },
+   "territories": {
+    "KHM": {
+     "name": "Cambodia",
+     "eez_km2": 48697.2,
+     "protected_km2": 919.7,
+     "pct_protected": 1.89
+    }
+   },
+   "fishing_hours": 71774.3,
+   "fishing_hours_per_1000km2": 1473.89,
+   "pressure_year": 2024
+  },
+  "KIR": {
+   "name": "Kiribati",
+   "eez_km2": 3439873.7,
+   "protected_km2": 408763.6,
+   "pct_protected": 11.88,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 1798148.1,
+   "important_protected_km2": 334609.2,
+   "pct_important_protected": 18.61,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 25,
+    "MPATLAS": 6,
+    "WDPA": 6
+   },
+   "territories": {
+    "KIR": {
+     "name": "Gilbert Islands",
+     "eez_km2": 3439873.7,
+     "protected_km2": 408763.6,
+     "pct_protected": 11.88
+    }
+   },
+   "fishing_hours": 184446.0,
+   "fishing_hours_per_1000km2": 53.62,
+   "pressure_year": 2024
+  },
+  "KNA": {
+   "name": "Saint Kitts and Nevis",
+   "eez_km2": 9501.8,
+   "protected_km2": 416.6,
+   "pct_protected": 4.38,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 7343.7,
+   "important_protected_km2": 416.6,
+   "pct_important_protected": 5.67,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 2,
+    "KBA": 1,
+    "MPATLAS": 2,
+    "WDPA": 5
+   },
+   "territories": {
+    "KNA": {
+     "name": "Saint Kitts and Nevis",
+     "eez_km2": 9501.8,
+     "protected_km2": 416.6,
+     "pct_protected": 4.38
+    }
+   },
+   "fishing_hours": 44.8,
+   "fishing_hours_per_1000km2": 4.715,
+   "pressure_year": 2024
+  },
+  "KOR": {
+   "name": "South Korea",
+   "eez_km2": 430462.8,
+   "protected_km2": 11213.4,
+   "pct_protected": 2.6,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 1432.5,
+   "important_protected_km2": 561.9,
+   "pct_important_protected": 39.22,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 22,
+    "MPATLAS": 1,
+    "WDPA": 337
+   },
+   "territories": {
+    "KOR": {
+     "name": "South Korea",
+     "eez_km2": 430462.8,
+     "protected_km2": 11213.4,
+     "pct_protected": 2.6
+    }
+   },
+   "fishing_hours": 12317387.6,
+   "fishing_hours_per_1000km2": 28614.29,
+   "pressure_year": 2024
+  },
+  "KWT": {
+   "name": "Kuwait",
+   "eez_km2": 10779.5,
+   "protected_km2": 301.3,
+   "pct_protected": 2.8,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 1630.7,
+   "important_protected_km2": 127.3,
+   "pct_important_protected": 7.81,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 1,
+    "KBA": 3,
+    "WDPA": 24
+   },
+   "territories": {
+    "KWT": {
+     "name": "Kuwait",
+     "eez_km2": 10779.5,
+     "protected_km2": 301.3,
+     "pct_protected": 2.8
+    }
+   },
+   "fishing_hours": 448831.5,
+   "fishing_hours_per_1000km2": 41637.506,
+   "pressure_year": 2024
+  },
+  "LBN": {
+   "name": "Lebanon",
+   "eez_km2": 18855.0,
+   "protected_km2": 42.8,
+   "pct_protected": 0.23,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 6675.1,
+   "important_protected_km2": 42.7,
+   "pct_important_protected": 0.64,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 7,
+    "WDPA": 6
+   },
+   "territories": {
+    "LBN": {
+     "name": "Lebanon",
+     "eez_km2": 18855.0,
+     "protected_km2": 42.8,
+     "pct_protected": 0.23
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "LBR": {
+   "name": "Liberia",
+   "eez_km2": 251776.8,
+   "protected_km2": 148.5,
+   "pct_protected": 0.06,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 15985.6,
+   "important_protected_km2": 125.0,
+   "pct_important_protected": 0.78,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 6,
+    "KBA": 3,
+    "WDPA": 1
+   },
+   "territories": {
+    "LBR": {
+     "name": "Liberia",
+     "eez_km2": 251776.8,
+     "protected_km2": 148.5,
+     "pct_protected": 0.06
+    }
+   },
+   "fishing_hours": 14461.8,
+   "fishing_hours_per_1000km2": 57.439,
+   "pressure_year": 2024
+  },
+  "LBY": {
+   "name": "Libya",
+   "eez_km2": 357304.4,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 165201.1,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 3,
+    "KBA": 8
+   },
+   "territories": {
+    "LBY": {
+     "name": "Libya",
+     "eez_km2": 357304.4,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 24157.7,
+   "fishing_hours_per_1000km2": 67.611,
+   "pressure_year": 2024
+  },
+  "LCA": {
+   "name": "Saint Lucia",
+   "eez_km2": 15412.9,
+   "protected_km2": 34.0,
+   "pct_protected": 0.22,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 10702.1,
+   "important_protected_km2": 34.0,
+   "pct_important_protected": 0.32,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 2,
+    "KBA": 4,
+    "MPATLAS": 1,
+    "WDPA": 29
+   },
+   "territories": {
+    "LCA": {
+     "name": "Saint Lucia",
+     "eez_km2": 15412.9,
+     "protected_km2": 34.0,
+     "pct_protected": 0.22
+    }
+   },
+   "fishing_hours": 8.5,
+   "fishing_hours_per_1000km2": 0.551,
+   "pressure_year": 2024
+  },
+  "LKA": {
+   "name": "Sri Lanka",
+   "eez_km2": 533546.7,
+   "protected_km2": 1548.3,
+   "pct_protected": 0.29,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 44735.3,
+   "important_protected_km2": 1455.8,
+   "pct_important_protected": 3.25,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 2,
+    "KBA": 6,
+    "WDPA": 22
+   },
+   "territories": {
+    "LKA": {
+     "name": "Sri Lanka",
+     "eez_km2": 533546.7,
+     "protected_km2": 1548.3,
+     "pct_protected": 0.29
+    }
+   },
+   "fishing_hours": 521673.4,
+   "fishing_hours_per_1000km2": 977.746,
+   "pressure_year": 2024
+  },
+  "LTU": {
+   "name": "Lithuania",
+   "eez_km2": 6851.7,
+   "protected_km2": 1577.1,
+   "pct_protected": 23.02,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 5560.2,
+   "important_protected_km2": 1573.4,
+   "pct_important_protected": 28.3,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 8,
+    "WDPA": 27
+   },
+   "territories": {
+    "LTU": {
+     "name": "Lithuania",
+     "eez_km2": 6851.7,
+     "protected_km2": 1577.1,
+     "pct_protected": 23.02
+    }
+   },
+   "fishing_hours": 2154.2,
+   "fishing_hours_per_1000km2": 314.404,
+   "pressure_year": 2024
+  },
+  "LVA": {
+   "name": "Latvia",
+   "eez_km2": 28335.4,
+   "protected_km2": 4540.5,
+   "pct_protected": 16.02,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 7942.2,
+   "important_protected_km2": 4430.6,
+   "pct_important_protected": 55.79,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 2,
+    "KBA": 13,
+    "WDPA": 69
+   },
+   "territories": {
+    "LVA": {
+     "name": "Latvia",
+     "eez_km2": 28335.4,
+     "protected_km2": 4540.5,
+     "pct_protected": 16.02
+    }
+   },
+   "fishing_hours": 30240.5,
+   "fishing_hours_per_1000km2": 1067.234,
+   "pressure_year": 2024
+  },
+  "MAR": {
+   "name": "Morocco",
+   "eez_km2": 280455.9,
+   "protected_km2": 727.8,
+   "pct_protected": 0.26,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 28220.2,
+   "important_protected_km2": 636.4,
+   "pct_important_protected": 2.26,
+   "pressure_level": "high",
+   "datasets": {
+    "IMMA": 4,
+    "KBA": 19,
+    "MPATLAS": 2,
+    "WDPA": 32
+   },
+   "territories": {
+    "MAR": {
+     "name": "Morocco",
+     "eez_km2": 280455.9,
+     "protected_km2": 727.8,
+     "pct_protected": 0.26
+    }
+   },
+   "fishing_hours": 173907.1,
+   "fishing_hours_per_1000km2": 620.087,
+   "pressure_year": 2024
+  },
+  "MCO": {
+   "name": "Monaco",
+   "eez_km2": 287.6,
+   "protected_km2": 287.6,
+   "pct_protected": 100.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 287.5,
+   "important_protected_km2": 287.5,
+   "pct_important_protected": 100.0,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 1,
+    "MPATLAS": 1,
+    "WDPA": 4
+   },
+   "territories": {
+    "MCO": {
+     "name": "Monaco",
+     "eez_km2": 287.6,
+     "protected_km2": 287.6,
+     "pct_protected": 100.0
+    }
+   },
+   "fishing_hours": 108.0,
+   "fishing_hours_per_1000km2": 375.522,
+   "pressure_year": 2024
+  },
+  "MDG": {
+   "name": "Madagascar",
+   "eez_km2": 1239772.3,
+   "protected_km2": 59517.7,
+   "pct_protected": 4.8,
+   "highly_protected_km2": 6244.7,
+   "pct_highly_protected": 0.5,
+   "important_km2": 747579.6,
+   "important_protected_km2": 59459.7,
+   "pct_important_protected": 7.95,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 8,
+    "KBA": 72,
+    "MPATLAS": 39,
+    "WDPA": 30
+   },
+   "territories": {
+    "MDG": {
+     "name": "Madagascar",
+     "eez_km2": 1196251.9,
+     "protected_km2": 16094.4,
+     "pct_protected": 1.35
+    },
+    "none": {
+     "name": "Glorioso Islands",
+     "eez_km2": 43520.5,
+     "protected_km2": 43423.3,
+     "pct_protected": 99.78
+    }
+   },
+   "fishing_hours": 37523.4,
+   "fishing_hours_per_1000km2": 30.266,
+   "pressure_year": 2024
+  },
+  "MDV": {
+   "name": "Maldives",
+   "eez_km2": 923821.4,
+   "protected_km2": 609.2,
+   "pct_protected": 0.07,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 162286.3,
+   "important_protected_km2": 605.4,
+   "pct_important_protected": 0.37,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 1,
+    "KBA": 1,
+    "WDPA": 87
+   },
+   "territories": {
+    "MDV": {
+     "name": "Maldives",
+     "eez_km2": 923821.4,
+     "protected_km2": 609.2,
+     "pct_protected": 0.07
+    }
+   },
+   "fishing_hours": 6601.8,
+   "fishing_hours_per_1000km2": 7.146,
+   "pressure_year": 2024
+  },
+  "MEX": {
+   "name": "Mexico",
+   "eez_km2": 3186924.5,
+   "protected_km2": 758037.0,
+   "pct_protected": 23.79,
+   "highly_protected_km2": 153845.2,
+   "pct_highly_protected": 4.83,
+   "important_km2": 1660445.2,
+   "important_protected_km2": 401021.9,
+   "pct_important_protected": 24.15,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 8,
+    "IMMA": 14,
+    "KBA": 83,
+    "MPATLAS": 22,
+    "WDPA": 124
+   },
+   "territories": {
+    "MEX": {
+     "name": "Mexico",
+     "eez_km2": 3186924.5,
+     "protected_km2": 758037.0,
+     "pct_protected": 23.79
+    }
+   },
+   "fishing_hours": 18483.2,
+   "fishing_hours_per_1000km2": 5.8,
+   "pressure_year": 2024
+  },
+  "MHL": {
+   "name": "Marshall Islands",
+   "eez_km2": 2002036.7,
+   "protected_km2": 53304.9,
+   "pct_protected": 2.66,
+   "highly_protected_km2": 3318.6,
+   "pct_highly_protected": 0.17,
+   "important_km2": 106484.6,
+   "important_protected_km2": 35276.7,
+   "pct_important_protected": 33.13,
+   "pressure_level": "low",
+   "datasets": {
+    "KBA": 11,
+    "MPATLAS": 2,
+    "WDPA": 15
+   },
+   "territories": {
+    "MHL": {
+     "name": "Marshall Islands",
+     "eez_km2": 2002036.7,
+     "protected_km2": 53304.9,
+     "pct_protected": 2.66
+    }
+   },
+   "fishing_hours": 98936.0,
+   "fishing_hours_per_1000km2": 49.418,
+   "pressure_year": 2024
+  },
+  "MLT": {
+   "name": "Malta",
+   "eez_km2": 52913.4,
+   "protected_km2": 4128.6,
+   "pct_protected": 7.8,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 47762.1,
+   "important_protected_km2": 4127.3,
+   "pct_important_protected": 8.64,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 13,
+    "WDPA": 71
+   },
+   "territories": {
+    "MLT": {
+     "name": "Malta",
+     "eez_km2": 52913.4,
+     "protected_km2": 4128.6,
+     "pct_protected": 7.8
+    }
+   },
+   "fishing_hours": 59289.5,
+   "fishing_hours_per_1000km2": 1120.501,
+   "pressure_year": 2024
+  },
+  "MMR": {
+   "name": "Myanmar",
+   "eez_km2": 497461.4,
+   "protected_km2": 3180.1,
+   "pct_protected": 0.64,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 44635.7,
+   "important_protected_km2": 2710.9,
+   "pct_important_protected": 6.07,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 3,
+    "KBA": 31,
+    "WDPA": 10
+   },
+   "territories": {
+    "MMR": {
+     "name": "Myanmar",
+     "eez_km2": 497461.4,
+     "protected_km2": 3180.1,
+     "pct_protected": 0.64
+    }
+   },
+   "fishing_hours": 48144.7,
+   "fishing_hours_per_1000km2": 96.781,
+   "pressure_year": 2024
+  },
+  "MNE": {
+   "name": "Montenegro",
+   "eez_km2": 6382.4,
+   "protected_km2": 74.1,
+   "pct_protected": 1.16,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 3358.3,
+   "important_protected_km2": 63.4,
+   "pct_important_protected": 1.89,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 3,
+    "WDPA": 14
+   },
+   "territories": {
+    "MNE": {
+     "name": "Montenegro",
+     "eez_km2": 6382.4,
+     "protected_km2": 74.1,
+     "pct_protected": 1.16
+    }
+   },
+   "fishing_hours": 12740.9,
+   "fishing_hours_per_1000km2": 1996.255,
+   "pressure_year": 2024
+  },
+  "MOZ": {
+   "name": "Mozambique",
+   "eez_km2": 566281.4,
+   "protected_km2": 11917.9,
+   "pct_protected": 2.1,
+   "highly_protected_km2": 91.5,
+   "pct_highly_protected": 0.02,
+   "important_km2": 565295.3,
+   "important_protected_km2": 11894.3,
+   "pct_important_protected": 2.1,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 9,
+    "IMMA": 3,
+    "KBA": 14,
+    "MPATLAS": 25,
+    "WDPA": 10
+   },
+   "territories": {
+    "MOZ": {
+     "name": "Mozambique",
+     "eez_km2": 566281.4,
+     "protected_km2": 11917.9,
+     "pct_protected": 2.1
+    }
+   },
+   "fishing_hours": 72962.0,
+   "fishing_hours_per_1000km2": 128.844,
+   "pressure_year": 2024
+  },
+  "MRT": {
+   "name": "Mauritania",
+   "eez_km2": 173189.7,
+   "protected_km2": 6412.5,
+   "pct_protected": 3.7,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 30839.2,
+   "important_protected_km2": 6404.2,
+   "pct_important_protected": 20.77,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 1,
+    "KBA": 9,
+    "WDPA": 4
+   },
+   "territories": {
+    "MRT": {
+     "name": "Mauritania",
+     "eez_km2": 173189.7,
+     "protected_km2": 6412.5,
+     "pct_protected": 3.7
+    }
+   },
+   "fishing_hours": 291447.2,
+   "fishing_hours_per_1000km2": 1682.821,
+   "pressure_year": 2024
+  },
+  "MUS": {
+   "name": "Republic of Mauritius",
+   "eez_km2": 1925790.3,
+   "protected_km2": 9.8,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 149672.1,
+   "important_protected_km2": 9.6,
+   "pct_important_protected": 0.01,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 1,
+    "KBA": 4,
+    "WDPA": 10
+   },
+   "territories": {
+    "MUS": {
+     "name": "Republic of Mauritius",
+     "eez_km2": 1278112.8,
+     "protected_km2": 9.8,
+     "pct_protected": 0.0
+    },
+    "none": {
+     "name": "Chagos Archipelago",
+     "eez_km2": 647677.5,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 87392.7,
+   "fishing_hours_per_1000km2": 45.38,
+   "pressure_year": 2024
+  },
+  "MYS": {
+   "name": "Malaysia",
+   "eez_km2": 517879.6,
+   "protected_km2": 24125.9,
+   "pct_protected": 4.66,
+   "highly_protected_km2": 454.3,
+   "pct_highly_protected": 0.09,
+   "important_km2": 49104.8,
+   "important_protected_km2": 7933.5,
+   "pct_important_protected": 16.16,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 5,
+    "KBA": 23,
+    "MPATLAS": 1,
+    "WDPA": 85
+   },
+   "territories": {
+    "MYS": {
+     "name": "Malaysia",
+     "eez_km2": 517879.6,
+     "protected_km2": 24125.9,
+     "pct_protected": 4.66
+    }
+   },
+   "fishing_hours": 1117461.8,
+   "fishing_hours_per_1000km2": 2157.764,
+   "pressure_year": 2024
+  },
+  "NAM": {
+   "name": "Namibia",
+   "eez_km2": 562210.2,
+   "protected_km2": 9524.4,
+   "pct_protected": 1.69,
+   "highly_protected_km2": 87.3,
+   "pct_highly_protected": 0.02,
+   "important_km2": 353186.5,
+   "important_protected_km2": 9461.8,
+   "pct_important_protected": 2.68,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 7,
+    "KBA": 9,
+    "MPATLAS": 2,
+    "WDPA": 4
+   },
+   "territories": {
+    "NAM": {
+     "name": "Namibia",
+     "eez_km2": 562210.2,
+     "protected_km2": 9524.4,
+     "pct_protected": 1.69
+    }
+   },
+   "fishing_hours": 225119.7,
+   "fishing_hours_per_1000km2": 400.419,
+   "pressure_year": 2024
+  },
+  "NGA": {
+   "name": "Nigeria",
+   "eez_km2": 179049.3,
+   "protected_km2": 36.5,
+   "pct_protected": 0.02,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 0.5,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "high",
+   "datasets": {
+    "KBA": 1,
+    "MPATLAS": 1,
+    "WDPA": 3
+   },
+   "territories": {
+    "NGA": {
+     "name": "Nigeria",
+     "eez_km2": 179049.3,
+     "protected_km2": 36.5,
+     "pct_protected": 0.02
+    }
+   },
+   "fishing_hours": 460254.3,
+   "fishing_hours_per_1000km2": 2570.545,
+   "pressure_year": 2024
+  },
+  "NIC": {
+   "name": "Nicaragua",
+   "eez_km2": 213807.4,
+   "protected_km2": 37293.0,
+   "pct_protected": 17.44,
+   "highly_protected_km2": 38.3,
+   "pct_highly_protected": 0.02,
+   "important_km2": 120485.6,
+   "important_protected_km2": 35548.2,
+   "pct_important_protected": 29.5,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 4,
+    "KBA": 14,
+    "MPATLAS": 4,
+    "WDPA": 14
+   },
+   "territories": {
+    "NIC": {
+     "name": "Nicaragua",
+     "eez_km2": 213807.4,
+     "protected_km2": 37293.0,
+     "pct_protected": 17.44
+    }
+   },
+   "fishing_hours": 1690.0,
+   "fishing_hours_per_1000km2": 7.904,
+   "pressure_year": 2024
+  },
+  "NLD": {
+   "name": "Netherlands",
+   "eez_km2": 144694.4,
+   "protected_km2": 46441.9,
+   "pct_protected": 32.1,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 74350.6,
+   "important_protected_km2": 35841.8,
+   "pct_important_protected": 48.21,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 6,
+    "KBA": 45,
+    "MPATLAS": 6,
+    "WDPA": 107
+   },
+   "territories": {
+    "ABW": {
+     "name": "Aruba",
+     "eez_km2": 29950.1,
+     "protected_km2": 100.5,
+     "pct_protected": 0.34
+    },
+    "BES": {
+     "name": "Bonaire",
+     "eez_km2": 24643.5,
+     "protected_km2": 24596.7,
+     "pct_protected": 99.81
+    },
+    "CUW": {
+     "name": "Cura\u00e7ao",
+     "eez_km2": 25397.0,
+     "protected_km2": 282.6,
+     "pct_protected": 1.11
+    },
+    "NLD": {
+     "name": "Netherlands",
+     "eez_km2": 64237.8,
+     "protected_km2": 21436.3,
+     "pct_protected": 33.37
+    },
+    "SXM": {
+     "name": "Sint-Maarten",
+     "eez_km2": 466.0,
+     "protected_km2": 25.9,
+     "pct_protected": 5.55
+    }
+   },
+   "fishing_hours": 449892.6,
+   "fishing_hours_per_1000km2": 3109.261,
+   "pressure_year": 2024
+  },
+  "NOR": {
+   "name": "Norway",
+   "eez_km2": 2022831.1,
+   "protected_km2": 92941.7,
+   "pct_protected": 4.59,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 819918.1,
+   "important_protected_km2": 83652.7,
+   "pct_important_protected": 10.2,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 2,
+    "KBA": 69,
+    "MPATLAS": 2,
+    "WDPA": 1119
+   },
+   "territories": {
+    "NOR": {
+     "name": "Norway",
+     "eez_km2": 934949.6,
+     "protected_km2": 9498.0,
+     "pct_protected": 1.02
+    },
+    "SJM": {
+     "name": "Svalbard",
+     "eez_km2": 1087881.5,
+     "protected_km2": 83443.8,
+     "pct_protected": 7.67
+    }
+   },
+   "fishing_hours": 1133169.8,
+   "fishing_hours_per_1000km2": 560.19,
+   "pressure_year": 2024
+  },
+  "NRU": {
+   "name": "Nauru",
+   "eez_km2": 309260.5,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 0.0,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": null,
+   "pressure_level": "low",
+   "datasets": {},
+   "territories": {
+    "NRU": {
+     "name": "Nauru",
+     "eez_km2": 309260.5,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 5222.8,
+   "fishing_hours_per_1000km2": 16.888,
+   "pressure_year": 2024
+  },
+  "NZL": {
+   "name": "New Zealand",
+   "eez_km2": 6712830.5,
+   "protected_km2": 3276274.0,
+   "pct_protected": 48.81,
+   "highly_protected_km2": 143871.6,
+   "pct_highly_protected": 2.14,
+   "important_km2": 1633012.1,
+   "important_protected_km2": 1149780.9,
+   "pct_important_protected": 70.41,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 11,
+    "IMMA": 11,
+    "KBA": 96,
+    "MPATLAS": 29,
+    "WDPA": 220
+   },
+   "territories": {
+    "COK": {
+     "name": "Cook Islands",
+     "eez_km2": 1969507.1,
+     "protected_km2": 1968901.4,
+     "pct_protected": 99.97
+    },
+    "NIU": {
+     "name": "Niue",
+     "eez_km2": 318143.6,
+     "protected_km2": 129852.7,
+     "pct_protected": 40.82
+    },
+    "NZL": {
+     "name": "New Zealand",
+     "eez_km2": 4104562.5,
+     "protected_km2": 1177463.2,
+     "pct_protected": 28.69
+    },
+    "TKL": {
+     "name": "Tokelau",
+     "eez_km2": 320617.3,
+     "protected_km2": 56.7,
+     "pct_protected": 0.02
+    }
+   },
+   "fishing_hours": 303244.2,
+   "fishing_hours_per_1000km2": 45.174,
+   "pressure_year": 2024
+  },
+  "OMN": {
+   "name": "Oman",
+   "eez_km2": 556485.9,
+   "protected_km2": 89660.3,
+   "pct_protected": 16.11,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 532956.6,
+   "important_protected_km2": 84310.2,
+   "pct_important_protected": 15.82,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 4,
+    "KBA": 13,
+    "WDPA": 14
+   },
+   "territories": {
+    "OMN": {
+     "name": "Oman",
+     "eez_km2": 556485.9,
+     "protected_km2": 89660.3,
+     "pct_protected": 16.11
+    }
+   },
+   "fishing_hours": 50999.4,
+   "fishing_hours_per_1000km2": 91.645,
+   "pressure_year": 2024
+  },
+  "PAK": {
+   "name": "Pakistan",
+   "eez_km2": 224375.2,
+   "protected_km2": 485.7,
+   "pct_protected": 0.22,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 211796.8,
+   "important_protected_km2": 438.1,
+   "pct_important_protected": 0.21,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 8,
+    "IMMA": 3,
+    "KBA": 3,
+    "WDPA": 5
+   },
+   "territories": {
+    "PAK": {
+     "name": "Pakistan",
+     "eez_km2": 224375.2,
+     "protected_km2": 485.7,
+     "pct_protected": 0.22
+    }
+   },
+   "fishing_hours": 78785.6,
+   "fishing_hours_per_1000km2": 351.133,
+   "pressure_year": 2024
+  },
+  "PAN": {
+   "name": "Panama",
+   "eez_km2": 331242.4,
+   "protected_km2": 165954.6,
+   "pct_protected": 50.1,
+   "highly_protected_km2": 69762.0,
+   "pct_highly_protected": 21.06,
+   "important_km2": 168793.6,
+   "important_protected_km2": 71997.8,
+   "pct_important_protected": 42.65,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 6,
+    "KBA": 30,
+    "MPATLAS": 6,
+    "WDPA": 34
+   },
+   "territories": {
+    "PAN": {
+     "name": "Panama",
+     "eez_km2": 331242.4,
+     "protected_km2": 165954.6,
+     "pct_protected": 50.1
+    }
+   },
+   "fishing_hours": 12010.1,
+   "fishing_hours_per_1000km2": 36.258,
+   "pressure_year": 2024
+  },
+  "PER": {
+   "name": "Peru",
+   "eez_km2": 870773.6,
+   "protected_km2": 67812.5,
+   "pct_protected": 7.79,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 533682.0,
+   "important_protected_km2": 59358.5,
+   "pct_important_protected": 11.12,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 3,
+    "KBA": 16,
+    "MPATLAS": 1,
+    "WDPA": 11
+   },
+   "territories": {
+    "PER": {
+     "name": "Peru",
+     "eez_km2": 870773.6,
+     "protected_km2": 67812.5,
+     "pct_protected": 7.79
+    }
+   },
+   "fishing_hours": 124754.1,
+   "fishing_hours_per_1000km2": 143.268,
+   "pressure_year": 2024
+  },
+  "PHL": {
+   "name": "Philippines",
+   "eez_km2": 1964771.7,
+   "protected_km2": 66310.4,
+   "pct_protected": 3.37,
+   "highly_protected_km2": 4682.1,
+   "pct_highly_protected": 0.24,
+   "important_km2": 398593.5,
+   "important_protected_km2": 35893.1,
+   "pct_important_protected": 9.0,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 4,
+    "IMMA": 5,
+    "KBA": 45,
+    "MPATLAS": 23,
+    "WDPA": 88
+   },
+   "territories": {
+    "PHL": {
+     "name": "Philippines",
+     "eez_km2": 1964771.7,
+     "protected_km2": 66310.4,
+     "pct_protected": 3.37
+    }
+   },
+   "fishing_hours": 87447.4,
+   "fishing_hours_per_1000km2": 44.508,
+   "pressure_year": 2024
+  },
+  "PLW": {
+   "name": "Palau",
+   "eez_km2": 616439.5,
+   "protected_km2": 615375.7,
+   "pct_protected": 99.83,
+   "highly_protected_km2": 477098.3,
+   "pct_highly_protected": 77.4,
+   "important_km2": 47347.0,
+   "important_protected_km2": 47311.4,
+   "pct_important_protected": 99.92,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 10,
+    "MPATLAS": 2,
+    "WDPA": 48
+   },
+   "territories": {
+    "PLW": {
+     "name": "Palau",
+     "eez_km2": 616439.5,
+     "protected_km2": 615375.7,
+     "pct_protected": 99.83
+    }
+   },
+   "fishing_hours": 15260.4,
+   "fishing_hours_per_1000km2": 24.756,
+   "pressure_year": 2024
+  },
+  "PNG": {
+   "name": "Papua New Guinea",
+   "eez_km2": 2402333.7,
+   "protected_km2": 3790.8,
+   "pct_protected": 0.16,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 933920.8,
+   "important_protected_km2": 348.5,
+   "pct_important_protected": 0.04,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 4,
+    "KBA": 47,
+    "MPATLAS": 4,
+    "WDPA": 21
+   },
+   "territories": {
+    "PNG": {
+     "name": "Papua New Guinea",
+     "eez_km2": 2402333.7,
+     "protected_km2": 3790.8,
+     "pct_protected": 0.16
+    }
+   },
+   "fishing_hours": 229451.4,
+   "fishing_hours_per_1000km2": 95.512,
+   "pressure_year": 2024
+  },
+  "POL": {
+   "name": "Poland",
+   "eez_km2": 30654.7,
+   "protected_km2": 7264.1,
+   "pct_protected": 23.7,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 20149.1,
+   "important_protected_km2": 7239.4,
+   "pct_important_protected": 35.93,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 22,
+    "MPATLAS": 1,
+    "WDPA": 42
+   },
+   "territories": {
+    "POL": {
+     "name": "Poland",
+     "eez_km2": 30654.7,
+     "protected_km2": 7264.1,
+     "pct_protected": 23.7
+    }
+   },
+   "fishing_hours": 41812.5,
+   "fishing_hours_per_1000km2": 1363.983,
+   "pressure_year": 2024
+  },
+  "PRK": {
+   "name": "North Korea",
+   "eez_km2": 114393.8,
+   "protected_km2": 1.2,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 379.9,
+   "important_protected_km2": 0.1,
+   "pct_important_protected": 0.03,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 12,
+    "WDPA": 4
+   },
+   "territories": {
+    "PRK": {
+     "name": "North Korea",
+     "eez_km2": 114393.8,
+     "protected_km2": 1.2,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 64539.7,
+   "fishing_hours_per_1000km2": 564.189,
+   "pressure_year": 2024
+  },
+  "PRT": {
+   "name": "Portugal",
+   "eez_km2": 1728705.8,
+   "protected_km2": 338115.0,
+   "pct_protected": 19.56,
+   "highly_protected_km2": 164660.8,
+   "pct_highly_protected": 9.53,
+   "important_km2": 923985.1,
+   "important_protected_km2": 284062.8,
+   "pct_important_protected": 30.74,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 7,
+    "IMMA": 5,
+    "KBA": 51,
+    "MPATLAS": 39,
+    "WDPA": 192
+   },
+   "territories": {
+    "PRT": {
+     "name": "Portugal",
+     "eez_km2": 315475.1,
+     "protected_km2": 34310.2,
+     "pct_protected": 10.88
+    },
+    "none": {
+     "name": "Azores",
+     "eez_km2": 1413230.8,
+     "protected_km2": 303804.7,
+     "pct_protected": 21.5
+    }
+   },
+   "fishing_hours": 402654.0,
+   "fishing_hours_per_1000km2": 232.922,
+   "pressure_year": 2024
+  },
+  "PSE": {
+   "name": "Palestine",
+   "eez_km2": 1120.3,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 1115.6,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1
+   },
+   "territories": {
+    "PSE": {
+     "name": "Palestine",
+     "eez_km2": 1120.3,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "QAT": {
+   "name": "Qatar",
+   "eez_km2": 31484.2,
+   "protected_km2": 707.5,
+   "pct_protected": 2.25,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 2840.2,
+   "important_protected_km2": 111.7,
+   "pct_important_protected": 3.93,
+   "pressure_level": "high",
+   "datasets": {
+    "IMMA": 2,
+    "KBA": 5,
+    "WDPA": 3
+   },
+   "territories": {
+    "QAT": {
+     "name": "Qatar",
+     "eez_km2": 31484.2,
+     "protected_km2": 707.5,
+     "pct_protected": 2.25
+    }
+   },
+   "fishing_hours": 84048.0,
+   "fishing_hours_per_1000km2": 2669.529,
+   "pressure_year": 2024
+  },
+  "ROU": {
+   "name": "Romania",
+   "eez_km2": 29604.8,
+   "protected_km2": 6222.6,
+   "pct_protected": 21.02,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 16825.3,
+   "important_protected_km2": 6203.5,
+   "pct_important_protected": 36.87,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 2,
+    "KBA": 4,
+    "WDPA": 18
+   },
+   "territories": {
+    "ROU": {
+     "name": "Romania",
+     "eez_km2": 29604.8,
+     "protected_km2": 6222.6,
+     "pct_protected": 21.02
+    }
+   },
+   "fishing_hours": 5960.1,
+   "fishing_hours_per_1000km2": 201.322,
+   "pressure_year": 2024
+  },
+  "RUS": {
+   "name": "Russia",
+   "eez_km2": 7668015.0,
+   "protected_km2": 161516.2,
+   "pct_protected": 2.11,
+   "highly_protected_km2": 64918.3,
+   "pct_highly_protected": 0.85,
+   "important_km2": 2146114.4,
+   "important_protected_km2": 108475.0,
+   "pct_important_protected": 5.05,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 25,
+    "IMMA": 6,
+    "KBA": 177,
+    "MPATLAS": 2,
+    "WDPA": 114
+   },
+   "territories": {
+    "RUS": {
+     "name": "Russia",
+     "eez_km2": 7668015.0,
+     "protected_km2": 161516.2,
+     "pct_protected": 2.11
+    }
+   },
+   "fishing_hours": 1307283.6,
+   "fishing_hours_per_1000km2": 170.485,
+   "pressure_year": 2024
+  },
+  "SAU": {
+   "name": "Saudi Arabia",
+   "eez_km2": 224156.7,
+   "protected_km2": 32517.8,
+   "pct_protected": 14.51,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 15143.5,
+   "important_protected_km2": 5137.8,
+   "pct_important_protected": 33.93,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 3,
+    "KBA": 14,
+    "MPATLAS": 1,
+    "WDPA": 19
+   },
+   "territories": {
+    "SAU": {
+     "name": "Saudi Arabia",
+     "eez_km2": 224156.7,
+     "protected_km2": 32517.8,
+     "pct_protected": 14.51
+    }
+   },
+   "fishing_hours": 1557173.5,
+   "fishing_hours_per_1000km2": 6946.808,
+   "pressure_year": 2024
+  },
+  "SDN": {
+   "name": "Sudan",
+   "eez_km2": 82559.5,
+   "protected_km2": 5657.1,
+   "pct_protected": 6.85,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 32677.7,
+   "important_protected_km2": 5463.3,
+   "pct_important_protected": 16.72,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 1,
+    "KBA": 2,
+    "WDPA": 2
+   },
+   "territories": {
+    "SDN": {
+     "name": "Sudan",
+     "eez_km2": 62826.0,
+     "protected_km2": 2102.0,
+     "pct_protected": 3.35
+    },
+    "none": {
+     "name": "Halaib Triangle",
+     "eez_km2": 19733.5,
+     "protected_km2": 3555.2,
+     "pct_protected": 18.02
+    }
+   },
+   "fishing_hours": 0.0,
+   "fishing_hours_per_1000km2": 0.0,
+   "pressure_year": 2024
+  },
+  "SEN": {
+   "name": "Senegal",
+   "eez_km2": 222109.1,
+   "protected_km2": 4555.2,
+   "pct_protected": 2.05,
+   "highly_protected_km2": 0.3,
+   "pct_highly_protected": 0.0,
+   "important_km2": 157609.5,
+   "important_protected_km2": 3983.9,
+   "pct_important_protected": 2.53,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 6,
+    "KBA": 11,
+    "MPATLAS": 3,
+    "WDPA": 29
+   },
+   "territories": {
+    "SEN": {
+     "name": "Senegal",
+     "eez_km2": 222109.1,
+     "protected_km2": 4555.2,
+     "pct_protected": 2.05
+    }
+   },
+   "fishing_hours": 186990.1,
+   "fishing_hours_per_1000km2": 841.884,
+   "pressure_year": 2024
+  },
+  "SGP": {
+   "name": "Singapore",
+   "eez_km2": 674.6,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 629.6,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 2
+   },
+   "territories": {
+    "SGP": {
+     "name": "Singapore",
+     "eez_km2": 674.6,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 173.2,
+   "fishing_hours_per_1000km2": 256.745,
+   "pressure_year": 2024
+  },
+  "SLB": {
+   "name": "Solomon Islands",
+   "eez_km2": 1602617.6,
+   "protected_km2": 1471.3,
+   "pct_protected": 0.09,
+   "highly_protected_km2": 150.0,
+   "pct_highly_protected": 0.01,
+   "important_km2": 280780.1,
+   "important_protected_km2": 958.7,
+   "pct_important_protected": 0.34,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 33,
+    "MPATLAS": 3,
+    "WDPA": 52
+   },
+   "territories": {
+    "SLB": {
+     "name": "Solomon Islands",
+     "eez_km2": 1602617.6,
+     "protected_km2": 1471.3,
+     "pct_protected": 0.09
+    }
+   },
+   "fishing_hours": 155166.1,
+   "fishing_hours_per_1000km2": 96.82,
+   "pressure_year": 2024
+  },
+  "SLE": {
+   "name": "Sierra Leone",
+   "eez_km2": 160578.3,
+   "protected_km2": 2631.6,
+   "pct_protected": 1.64,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 160387.4,
+   "important_protected_km2": 2553.8,
+   "pct_important_protected": 1.59,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 3,
+    "WDPA": 6
+   },
+   "territories": {
+    "SLE": {
+     "name": "Sierra Leone",
+     "eez_km2": 160578.3,
+     "protected_km2": 2631.6,
+     "pct_protected": 1.64
+    }
+   },
+   "fishing_hours": 17911.9,
+   "fishing_hours_per_1000km2": 111.546,
+   "pressure_year": 2024
+  },
+  "SLV": {
+   "name": "El Salvador",
+   "eez_km2": 95099.0,
+   "protected_km2": 713.5,
+   "pct_protected": 0.75,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 84485.4,
+   "important_protected_km2": 710.4,
+   "pct_important_protected": 0.84,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 3,
+    "IMMA": 3,
+    "KBA": 7,
+    "WDPA": 27
+   },
+   "territories": {
+    "SLV": {
+     "name": "El Salvador",
+     "eez_km2": 95099.0,
+     "protected_km2": 713.5,
+     "pct_protected": 0.75
+    }
+   },
+   "fishing_hours": 3.2,
+   "fishing_hours_per_1000km2": 0.034,
+   "pressure_year": 2024
+  },
+  "SOM": {
+   "name": "Federal Republic of Somalia",
+   "eez_km2": 821435.9,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 65633.0,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 1,
+    "KBA": 9
+   },
+   "territories": {
+    "SOM": {
+     "name": "Federal Republic of Somalia",
+     "eez_km2": 821435.9,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 58384.2,
+   "fishing_hours_per_1000km2": 71.076,
+   "pressure_year": 2024
+  },
+  "STP": {
+   "name": "Sao Tome and Principe",
+   "eez_km2": 165376.3,
+   "protected_km2": 62.6,
+   "pct_protected": 0.04,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 50099.7,
+   "important_protected_km2": 51.4,
+   "pct_important_protected": 0.1,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 3,
+    "KBA": 4,
+    "MPATLAS": 4,
+    "WDPA": 3
+   },
+   "territories": {
+    "STP": {
+     "name": "S\u00e3o Tom\u00e9 and Principe",
+     "eez_km2": 165376.3,
+     "protected_km2": 62.6,
+     "pct_protected": 0.04
+    }
+   },
+   "fishing_hours": 44.2,
+   "fishing_hours_per_1000km2": 0.267,
+   "pressure_year": 2024
+  },
+  "SUR": {
+   "name": "Suriname",
+   "eez_km2": 133665.8,
+   "protected_km2": 2079.7,
+   "pct_protected": 1.56,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 133181.4,
+   "important_protected_km2": 2076.8,
+   "pct_important_protected": 1.56,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 6,
+    "WDPA": 8
+   },
+   "territories": {
+    "SUR": {
+     "name": "Suriname",
+     "eez_km2": 133665.8,
+     "protected_km2": 2079.7,
+     "pct_protected": 1.56
+    }
+   },
+   "fishing_hours": 52932.6,
+   "fishing_hours_per_1000km2": 396.007,
+   "pressure_year": 2024
+  },
+  "SVN": {
+   "name": "Slovenia",
+   "eez_km2": 214.4,
+   "protected_km2": 10.4,
+   "pct_protected": 4.85,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 213.0,
+   "important_protected_km2": 10.3,
+   "pct_important_protected": 4.81,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 1,
+    "KBA": 3,
+    "WDPA": 21
+   },
+   "territories": {
+    "SVN": {
+     "name": "Slovenia",
+     "eez_km2": 214.4,
+     "protected_km2": 10.4,
+     "pct_protected": 4.85
+    }
+   },
+   "fishing_hours": 3526.4,
+   "fishing_hours_per_1000km2": 16447.761,
+   "pressure_year": 2024
+  },
+  "SWE": {
+   "name": "Sweden",
+   "eez_km2": 155991.4,
+   "protected_km2": 26824.7,
+   "pct_protected": 17.2,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 91342.7,
+   "important_protected_km2": 22740.6,
+   "pct_important_protected": 24.9,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 6,
+    "IMMA": 4,
+    "KBA": 42,
+    "MPATLAS": 4,
+    "WDPA": 2175
+   },
+   "territories": {
+    "SWE": {
+     "name": "Sweden",
+     "eez_km2": 155991.4,
+     "protected_km2": 26824.7,
+     "pct_protected": 17.2
+    }
+   },
+   "fishing_hours": 163869.3,
+   "fishing_hours_per_1000km2": 1050.502,
+   "pressure_year": 2024
+  },
+  "SYC": {
+   "name": "Seychelles",
+   "eez_km2": 1341500.6,
+   "protected_km2": 437307.5,
+   "pct_protected": 32.6,
+   "highly_protected_km2": 2422.0,
+   "pct_highly_protected": 0.18,
+   "important_km2": 490395.6,
+   "important_protected_km2": 399247.6,
+   "pct_important_protected": 81.41,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 3,
+    "IMMA": 2,
+    "KBA": 23,
+    "MPATLAS": 33,
+    "WDPA": 39
+   },
+   "territories": {
+    "SYC": {
+     "name": "Seychelles",
+     "eez_km2": 1341500.6,
+     "protected_km2": 437307.5,
+     "pct_protected": 32.6
+    }
+   },
+   "fishing_hours": 224439.8,
+   "fishing_hours_per_1000km2": 167.305,
+   "pressure_year": 2024
+  },
+  "SYR": {
+   "name": "Syria",
+   "eez_km2": 10270.3,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 9170.2,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "KBA": 5
+   },
+   "territories": {
+    "SYR": {
+     "name": "Syria",
+     "eez_km2": 10270.3,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 2134.2,
+   "fishing_hours_per_1000km2": 207.803,
+   "pressure_year": 2024
+  },
+  "TGO": {
+   "name": "Togo",
+   "eez_km2": 15439.3,
+   "protected_km2": 0.0,
+   "pct_protected": 0.0,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 712.5,
+   "important_protected_km2": 0.0,
+   "pct_important_protected": 0.0,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2
+   },
+   "territories": {
+    "TGO": {
+     "name": "Togo",
+     "eez_km2": 15439.3,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 7697.7,
+   "fishing_hours_per_1000km2": 498.578,
+   "pressure_year": 2024
+  },
+  "THA": {
+   "name": "Thailand",
+   "eez_km2": 298563.4,
+   "protected_km2": 14888.0,
+   "pct_protected": 4.99,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 40960.1,
+   "important_protected_km2": 7633.0,
+   "pct_important_protected": 18.64,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 1,
+    "KBA": 21,
+    "WDPA": 49
+   },
+   "territories": {
+    "THA": {
+     "name": "Thailand",
+     "eez_km2": 298563.4,
+     "protected_km2": 14888.0,
+     "pct_protected": 4.99
+    }
+   },
+   "fishing_hours": 355007.3,
+   "fishing_hours_per_1000km2": 1189.052,
+   "pressure_year": 2024
+  },
+  "TLS": {
+   "name": "East Timor",
+   "eez_km2": 77463.8,
+   "protected_km2": 566.5,
+   "pct_protected": 0.73,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 49431.8,
+   "important_protected_km2": 563.1,
+   "pct_important_protected": 1.14,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 3,
+    "KBA": 14,
+    "MPATLAS": 2,
+    "WDPA": 9
+   },
+   "territories": {
+    "TLS": {
+     "name": "East Timor",
+     "eez_km2": 75637.3,
+     "protected_km2": 566.5,
+     "pct_protected": 0.75
+    },
+    "none": {
+     "name": "Oecusse",
+     "eez_km2": 1826.5,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 5900.7,
+   "fishing_hours_per_1000km2": 76.174,
+   "pressure_year": 2024
+  },
+  "TON": {
+   "name": "Tonga",
+   "eez_km2": 666078.5,
+   "protected_km2": 322.6,
+   "pct_protected": 0.05,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 209727.2,
+   "important_protected_km2": 322.5,
+   "pct_important_protected": 0.15,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 1,
+    "KBA": 11,
+    "MPATLAS": 1,
+    "WDPA": 41
+   },
+   "territories": {
+    "TON": {
+     "name": "Tonga",
+     "eez_km2": 666078.5,
+     "protected_km2": 322.6,
+     "pct_protected": 0.05
+    }
+   },
+   "fishing_hours": 23077.3,
+   "fishing_hours_per_1000km2": 34.647,
+   "pressure_year": 2024
+  },
+  "TTO": {
+   "name": "Trinidad and Tobago",
+   "eez_km2": 76574.7,
+   "protected_km2": 9.1,
+   "pct_protected": 0.01,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 67155.7,
+   "important_protected_km2": 9.1,
+   "pct_important_protected": 0.01,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 3,
+    "KBA": 6,
+    "WDPA": 1
+   },
+   "territories": {
+    "TTO": {
+     "name": "Trinidad and Tobago",
+     "eez_km2": 76574.7,
+     "protected_km2": 9.1,
+     "pct_protected": 0.01
+    }
+   },
+   "fishing_hours": 13867.6,
+   "fishing_hours_per_1000km2": 181.099,
+   "pressure_year": 2024
+  },
+  "TUN": {
+   "name": "Tunisia",
+   "eez_km2": 99764.1,
+   "protected_km2": 966.2,
+   "pct_protected": 0.97,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 91792.1,
+   "important_protected_km2": 957.0,
+   "pct_important_protected": 1.04,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 2,
+    "KBA": 19,
+    "WDPA": 23
+   },
+   "territories": {
+    "TUN": {
+     "name": "Tunisia",
+     "eez_km2": 99764.1,
+     "protected_km2": 966.2,
+     "pct_protected": 0.97
+    }
+   },
+   "fishing_hours": 93427.7,
+   "fishing_hours_per_1000km2": 936.486,
+   "pressure_year": 2024
+  },
+  "TUR": {
+   "name": "Turkey",
+   "eez_km2": 262134.7,
+   "protected_km2": 381.8,
+   "pct_protected": 0.15,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 150994.2,
+   "important_protected_km2": 381.8,
+   "pct_important_protected": 0.25,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 8,
+    "IMMA": 10,
+    "KBA": 65,
+    "WDPA": 6
+   },
+   "territories": {
+    "TUR": {
+     "name": "Turkey",
+     "eez_km2": 262134.7,
+     "protected_km2": 381.8,
+     "pct_protected": 0.15
+    }
+   },
+   "fishing_hours": 382124.5,
+   "fishing_hours_per_1000km2": 1457.741,
+   "pressure_year": 2024
+  },
+  "TUV": {
+   "name": "Tuvalu",
+   "eez_km2": 753128.9,
+   "protected_km2": 204.7,
+   "pct_protected": 0.03,
+   "highly_protected_km2": 39.0,
+   "pct_highly_protected": 0.01,
+   "important_km2": 75752.0,
+   "important_protected_km2": 0.2,
+   "pct_important_protected": 0.0,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "MPATLAS": 1,
+    "WDPA": 12
+   },
+   "territories": {
+    "TUV": {
+     "name": "Tuvalu",
+     "eez_km2": 753128.9,
+     "protected_km2": 204.7,
+     "pct_protected": 0.03
+    }
+   },
+   "fishing_hours": 29089.7,
+   "fishing_hours_per_1000km2": 38.625,
+   "pressure_year": 2024
+  },
+  "TWN": {
+   "name": "Taiwan",
+   "eez_km2": 429249.0,
+   "protected_km2": 3775.0,
+   "pct_protected": 0.88,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 27129.3,
+   "important_protected_km2": 147.1,
+   "pct_important_protected": 0.54,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 23,
+    "WDPA": 25
+   },
+   "territories": {
+    "TWN": {
+     "name": "Taiwan",
+     "eez_km2": 355471.9,
+     "protected_km2": 3775.0,
+     "pct_protected": 1.06
+    },
+    "none": {
+     "name": "Senkaku Islands",
+     "eez_km2": 73777.0,
+     "protected_km2": 0.0,
+     "pct_protected": 0.0
+    }
+   },
+   "fishing_hours": 5362621.1,
+   "fishing_hours_per_1000km2": 12493.031,
+   "pressure_year": 2024
+  },
+  "TZA": {
+   "name": "Tanzania",
+   "eez_km2": 241580.0,
+   "protected_km2": 6597.3,
+   "pct_protected": 2.73,
+   "highly_protected_km2": 18.2,
+   "pct_highly_protected": 0.01,
+   "important_km2": 74930.1,
+   "important_protected_km2": 6527.9,
+   "pct_important_protected": 8.71,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 7,
+    "IMMA": 3,
+    "KBA": 15,
+    "MPATLAS": 105,
+    "WDPA": 73
+   },
+   "territories": {
+    "TZA": {
+     "name": "Tanzania",
+     "eez_km2": 241580.0,
+     "protected_km2": 6597.3,
+     "pct_protected": 2.73
+    }
+   },
+   "fishing_hours": 24834.2,
+   "fishing_hours_per_1000km2": 102.799,
+   "pressure_year": 2024
+  },
+  "UKR": {
+   "name": "Ukraine",
+   "eez_km2": 136252.7,
+   "protected_km2": 27128.2,
+   "pct_protected": 19.91,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 41079.9,
+   "important_protected_km2": 25199.6,
+   "pct_important_protected": 61.34,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 6,
+    "KBA": 23,
+    "WDPA": 103
+   },
+   "territories": {
+    "UKR": {
+     "name": "Ukraine",
+     "eez_km2": 136252.7,
+     "protected_km2": 27128.2,
+     "pct_protected": 19.91
+    }
+   },
+   "fishing_hours": 2424.8,
+   "fishing_hours_per_1000km2": 17.796,
+   "pressure_year": 2024
+  },
+  "URY": {
+   "name": "Uruguay",
+   "eez_km2": 184497.0,
+   "protected_km2": 2223.5,
+   "pct_protected": 1.21,
+   "highly_protected_km2": 51.8,
+   "pct_highly_protected": 0.03,
+   "important_km2": 151304.3,
+   "important_protected_km2": 2059.8,
+   "pct_important_protected": 1.36,
+   "pressure_level": "medium",
+   "datasets": {
+    "IMMA": 4,
+    "KBA": 12,
+    "MPATLAS": 3,
+    "WDPA": 12
+   },
+   "territories": {
+    "URY": {
+     "name": "Uruguay",
+     "eez_km2": 184497.0,
+     "protected_km2": 2223.5,
+     "pct_protected": 1.21
+    }
+   },
+   "fishing_hours": 72200.9,
+   "fishing_hours_per_1000km2": 391.339,
+   "pressure_year": 2024
+  },
+  "USA": {
+   "name": "United States",
+   "eez_km2": 12167075.9,
+   "protected_km2": 3220791.0,
+   "pct_protected": 26.47,
+   "highly_protected_km2": 3075147.3,
+   "pct_highly_protected": 25.27,
+   "important_km2": 3140631.3,
+   "important_protected_km2": 979249.5,
+   "pct_important_protected": 31.18,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 12,
+    "IMMA": 25,
+    "KBA": 370,
+    "MPATLAS": 351,
+    "WDPA": 1244
+   },
+   "territories": {
+    "ASM": {
+     "name": "American Samoa",
+     "eez_km2": 405844.2,
+     "protected_km2": 35196.6,
+     "pct_protected": 8.67
+    },
+    "GUM": {
+     "name": "Guam",
+     "eez_km2": 208209.8,
+     "protected_km2": 49525.1,
+     "pct_protected": 23.79
+    },
+    "MNP": {
+     "name": "Northern Mariana Islands",
+     "eez_km2": 763556.2,
+     "protected_km2": 198805.3,
+     "pct_protected": 26.04
+    },
+    "PRI": {
+     "name": "Puerto Rico",
+     "eez_km2": 172952.1,
+     "protected_km2": 3397.4,
+     "pct_protected": 1.96
+    },
+    "UMI": {
+     "name": "Wake Island / Enenkio",
+     "eez_km2": 1961395.0,
+     "protected_km2": 1277411.4,
+     "pct_protected": 65.13
+    },
+    "USA": {
+     "name": "United States",
+     "eez_km2": 2459162.1,
+     "protected_km2": 112797.4,
+     "pct_protected": 4.59
+    },
+    "VIR": {
+     "name": "United States Virgin Islands",
+     "eez_km2": 38290.1,
+     "protected_km2": 327.9,
+     "pct_protected": 0.86
+    },
+    "none": {
+     "name": "Alaska",
+     "eez_km2": 6157666.3,
+     "protected_km2": 1543329.9,
+     "pct_protected": 25.06
+    }
+   },
+   "fishing_hours": 1645035.9,
+   "fishing_hours_per_1000km2": 135.204,
+   "pressure_year": 2024
+  },
+  "VCT": {
+   "name": "Saint Vincent and the Grenadines",
+   "eez_km2": 36243.2,
+   "protected_km2": 82.2,
+   "pct_protected": 0.23,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 18881.0,
+   "important_protected_km2": 82.2,
+   "pct_important_protected": 0.44,
+   "pressure_level": "low",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 3,
+    "KBA": 7,
+    "WDPA": 23
+   },
+   "territories": {
+    "VCT": {
+     "name": "Saint Vincent and the Grenadines",
+     "eez_km2": 36243.2,
+     "protected_km2": 82.2,
+     "pct_protected": 0.23
+    }
+   },
+   "fishing_hours": 1199.4,
+   "fishing_hours_per_1000km2": 33.093,
+   "pressure_year": 2024
+  },
+  "VEN": {
+   "name": "Venezuela",
+   "eez_km2": 473730.6,
+   "protected_km2": 20029.9,
+   "pct_protected": 4.23,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 213118.0,
+   "important_protected_km2": 19603.9,
+   "pct_important_protected": 9.2,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 1,
+    "IMMA": 3,
+    "KBA": 28,
+    "MPATLAS": 1,
+    "WDPA": 34
+   },
+   "territories": {
+    "VEN": {
+     "name": "Venezuela",
+     "eez_km2": 473730.6,
+     "protected_km2": 20029.9,
+     "pct_protected": 4.23
+    }
+   },
+   "fishing_hours": 108496.7,
+   "fishing_hours_per_1000km2": 229.026,
+   "pressure_year": 2024
+  },
+  "VNM": {
+   "name": "Vietnam",
+   "eez_km2": 752234.9,
+   "protected_km2": 15708.7,
+   "pct_protected": 2.09,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 11747.1,
+   "important_protected_km2": 8913.0,
+   "pct_important_protected": 75.87,
+   "pressure_level": "high",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 2,
+    "KBA": 21,
+    "WDPA": 43
+   },
+   "territories": {
+    "VNM": {
+     "name": "Vietnam",
+     "eez_km2": 752234.9,
+     "protected_km2": 15708.7,
+     "pct_protected": 2.09
+    }
+   },
+   "fishing_hours": 8236634.7,
+   "fishing_hours_per_1000km2": 10949.551,
+   "pressure_year": 2024
+  },
+  "VUT": {
+   "name": "Vanuatu",
+   "eez_km2": 625842.1,
+   "protected_km2": 1405.7,
+   "pct_protected": 0.22,
+   "highly_protected_km2": 260.5,
+   "pct_highly_protected": 0.04,
+   "important_km2": 89606.2,
+   "important_protected_km2": 275.2,
+   "pct_important_protected": 0.31,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 1,
+    "KBA": 24,
+    "MPATLAS": 2,
+    "WDPA": 8
+   },
+   "territories": {
+    "VUT": {
+     "name": "Vanuatu",
+     "eez_km2": 625842.1,
+     "protected_km2": 1405.7,
+     "pct_protected": 0.22
+    }
+   },
+   "fishing_hours": 100859.6,
+   "fishing_hours_per_1000km2": 161.158,
+   "pressure_year": 2024
+  },
+  "WSM": {
+   "name": "Samoa",
+   "eez_km2": 130473.5,
+   "protected_km2": 35747.1,
+   "pct_protected": 27.4,
+   "highly_protected_km2": 33391.3,
+   "pct_highly_protected": 25.59,
+   "important_km2": 72291.7,
+   "important_protected_km2": 9296.4,
+   "pct_important_protected": 12.86,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 2,
+    "IMMA": 2,
+    "KBA": 4,
+    "MPATLAS": 9,
+    "WDPA": 2
+   },
+   "territories": {
+    "WSM": {
+     "name": "Samoa",
+     "eez_km2": 130473.5,
+     "protected_km2": 35747.1,
+     "pct_protected": 27.4
+    }
+   },
+   "fishing_hours": 7620.8,
+   "fishing_hours_per_1000km2": 58.409,
+   "pressure_year": 2024
+  },
+  "YEM": {
+   "name": "Yemen",
+   "eez_km2": 527382.7,
+   "protected_km2": 1912.1,
+   "pct_protected": 0.36,
+   "highly_protected_km2": 0.0,
+   "pct_highly_protected": 0.0,
+   "important_km2": 239569.0,
+   "important_protected_km2": 1108.7,
+   "pct_important_protected": 0.46,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 5,
+    "IMMA": 2,
+    "KBA": 27,
+    "WDPA": 11
+   },
+   "territories": {
+    "YEM": {
+     "name": "Yemen",
+     "eez_km2": 527382.7,
+     "protected_km2": 1912.1,
+     "pct_protected": 0.36
+    }
+   },
+   "fishing_hours": 35524.5,
+   "fishing_hours_per_1000km2": 67.36,
+   "pressure_year": 2024
+  },
+  "ZAF": {
+   "name": "South Africa",
+   "eez_km2": 1547615.2,
+   "protected_km2": 228247.9,
+   "pct_protected": 14.75,
+   "highly_protected_km2": 66712.1,
+   "pct_highly_protected": 4.31,
+   "important_km2": 905803.2,
+   "important_protected_km2": 219553.3,
+   "pct_important_protected": 24.24,
+   "pressure_level": "medium",
+   "datasets": {
+    "EBSA": 19,
+    "IMMA": 5,
+    "KBA": 40,
+    "MPATLAS": 159,
+    "WDPA": 67
+   },
+   "territories": {
+    "ZAF": {
+     "name": "South Africa",
+     "eez_km2": 1072718.4,
+     "protected_km2": 57762.8,
+     "pct_protected": 5.38
+    },
+    "none": {
+     "name": "Prince Edward Islands",
+     "eez_km2": 474896.8,
+     "protected_km2": 170485.1,
+     "pct_protected": 35.9
+    }
+   },
+   "fishing_hours": 348815.3,
+   "fishing_hours_per_1000km2": 225.389,
+   "pressure_year": 2024
+  }
+ },
+ "notes": [
+  "Percentages are shares of each sovereign's EEZ area (important_protected is a share of important area).",
+  "WDPA point sites, high-seas areas and Proposed WDPA areas are not counted as protected.",
+  "pressure_level: Global Fishing Watch AIS apparent fishing hours per 1,000 km2 of EEZ in 2024, split into thirds across countries (low / medium / high). Indicative: AIS under-represents small-scale fisheries."
+ ]
+}
