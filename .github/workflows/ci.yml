@@ -1,0 +1,37 @@
+name: CI - Test suite
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [3.12]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --upgrade pip
+          .\.venv\Scripts\python.exe -m pip install -r solution/backend/requirements.txt
+      - name: Run data-independent tests
+        run: |
+          .\.venv\Scripts\python.exe -m pytest \
+            solution/backend/tests/test_guardrails.py \
+            solution/backend/tests/test_ontology.py \
+            solution/scripts/tests/test_sync_requirements.py \
+            solution/scripts/tests/test_open_work.py \
+            solution/scripts/tests/test_sources_integration.py \
+            -q
+      - name: Run smoke check
+        run: |
+          .\.venv\Scripts\python.exe scripts/smoke_check.py

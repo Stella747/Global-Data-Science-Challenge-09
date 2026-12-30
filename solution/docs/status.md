@@ -13,13 +13,11 @@ Not covered by the script: the deployed site needs the week 4 data with KBA (wee
 Older sections below can be out of date. The newest dated entries are at the end of this file. The business-analyst refreshes only the block above ("what's next" mode, `.kiro/agents/business-analyst.md`).
 
 Update this file at the end of every shift, in the same commit as your work.
-Last updated: 20 Nov 2026 (the Reports entries only; the rest of this file was last
-brought up to date on 19 Nov 2026 and does not yet cover the chat, insights or
-data-ingestion branches).
+Last updated: 2 Dec 2026.
 
 ## Where the code is
-Everything so far lives on the local branch `integration`, which contains all
-other branches. **Nothing has been pushed yet** (update this line when it is).
+All code is committed and pushed to the public GitHub repository:
+https://github.com/Stella747/Global-Data-Science-Challenge-09 (branch master).
 Everything is committed except `data/processed/country_stats.json` (built locally;
 see "Blocked or waiting"), `data/processed/manifest.json` (a local build record) and
 the unbuilt `requirements-sync-agent` spec.

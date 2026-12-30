@@ -42,6 +42,13 @@ Data lives in `data/` and is not all in git.
 
 | Path | In git? | Notes |
 |---|---|---|
+Everything so far lives on the local branch `integration`, which contains all
+other branches. All code is committed and pushed to the public GitHub repository:
+https://github.com/Stella747/Global-Data-Science-Challenge-09 (branch master).
+
+Everything is committed except `data/processed/country_stats.json` (built locally;
+see "Blocked or waiting"), `data/processed/manifest.json` (a local build record) and
+the unbuilt `requirements-sync-agent` spec.
 | `data/raw/Datasets.zip` | No (ignored) | About 560 MB. Share it through agreed storage, not git. |
 | `data/raw/Datasets/Datasets/EEZ.zip` | No (ignored) | Marine Regions EEZ x IHO v5 shapefile (about 127 MB zipped). |
 | `data/processed/eez.parquet` | Not yet | Built by `scripts/build_eez_layers.py`. Small (about 661 KB). |
@@ -56,10 +63,7 @@ Earth from the internet unless you pass a local zip):
 .\.venv\Scripts\python.exe scripts/build_eez_layers.py --countries-zip PATH
 ```
 
-Not built yet (no scripts exist for them in this repo):
-
-- `data/processed/releases/week1.parquet`, needed by `/regions`.
-- `data/processed/ground_truth.json`, needed by `/countries`.
+Weekly snapshots, ground truth and country stats are built by `scripts/build_data.py` and `scripts/build_stats.py` from the raw data in `data/raw/`. Without raw data those data endpoints return 503/500 — the designed graceful state, not a setup error. For the tested synthetic demo path see `github-portfolio/ocean-protection-gap-intelligence/scripts/run_portfolio_demo.py`.
 
 ## 4. What works today
 

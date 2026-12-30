@@ -21,22 +21,22 @@ statistics. Requirements come from the challenge server (`solution-mcp`, tool
 ```powershell
 # 1. environment (details and troubleshooting in docs/setup.md)
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r solution/backend/requirements.txt
 
 # 2. raw data: see docs/data.md (Datasets.zip from the bucket, IMMA from the portal)
 
 # 3. build the data the API serves, in this order
-.\.venv\Scripts\python.exe scripts/build_eez_layers.py   # EEZ and country outlines (about 4 min)
-.\.venv\Scripts\python.exe scripts/build_data.py         # weekly snapshots, ground truth (about 4 min)
-.\.venv\Scripts\python.exe scripts/build_stats.py        # per-country protection stats
-.\.venv\Scripts\python.exe scripts/build_wdpa_layer.py   # full WDPA map layer (about 30 s; optional)
+.\.venv\Scripts\python.exe solution/scripts/build_eez_layers.py   # EEZ and country outlines (about 4 min)
+.\.venv\Scripts\python.exe solution/scripts/build_data.py         # weekly snapshots, ground truth (about 4 min)
+.\.venv\Scripts\python.exe solution/scripts/build_stats.py        # per-country protection stats
+.\.venv\Scripts\python.exe solution/scripts/build_wdpa_layer.py   # full WDPA map layer (about 30 s; optional)
 
 # 4. run the app
-.\.venv\Scripts\python.exe -m uvicorn backend.api.main:app --reload --port 8000
+.\.venv\Scripts\python.exe -m uvicorn solution.backend.api.main:app --reload --port 8000
 # then open http://localhost:8000/
 
 # 5. check it works (starts its own temporary server)
-.\.venv\Scripts\python.exe scripts/smoke_check.py
+.\.venv\Scripts\python.exe solution/scripts/smoke_check.py
 ```
 
 `build_data.py` and `build_stats.py` accept `--dry-run` to report without
