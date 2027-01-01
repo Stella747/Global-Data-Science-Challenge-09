@@ -18,22 +18,11 @@ This repository contains all tutorial materials, starter code, and solution arti
 | `sample_data/` | Toy GeoJSON datasets used in tutorials |
 | `showcase/` | Project journey write-ups and architecture diagrams |
 
-## Tutorials
-
-- **Tutorial 0:** Before you start
-- **Tutorial 1:** Account setup
-- **Tutorial 2:** Kiro Installation
-- **Tutorial 3:** Understanding the data
-- **Tutorial 4:** Starter solution code commit
-- **Tutorial 5:** Deploying ECS
-- **Tutorial 6:** MCP server Business Agent
-
 ## Getting Started
 
 1. Clone this repository
 2. Review `solution/README.md` or `solution/docs/setup.md` for backend setup
 3. Review `github-portfolio/README.md` for portfolio demo setup
-4. Follow the tutorial notebooks in order
 
 ## Secrets
 

@@ -1,26 +1,12 @@
 # Status
 
-<!-- next-up:start -->
-## Next up (26 Nov 2026, order approved by the user; item 1 done the same day)
-Source: `python scripts/open_work.py` reading `frontend/requirements-status.json` (the only tracker). Published requirements 31, done 29, open 2: 0 buildable, 2 blocked. Week 4 is complete: `w4-well-protected` passed the Tester on 26 Nov (`docs/testing/milestone-2026-11-21.md`). Week 5 (28 Nov) and week 6 (5 Dec) are not published yet.
+## Summary (as of 2 Dec 2026)
 
-1. **28 Nov, week 5**: business-analyst fetches the brief the day it publishes and adds it to the JSON as open items. ISRA data is due the same day: data-engineer adds the loader and runs a dry-run build. Next agents: business-analyst, then data-engineer.
-2. **Blocked, last**: **w2-country-stats** and **w3-highlight** wait for GFW pressure data (due 5 Dec). Nothing to build before then except the "not available" state that exists.
-
-Not covered by the script: the deployed site needs the week 4 data with KBA (week 4 evaluation scored 6.1 against 50.7 for week 3, cause not confirmed) and a release checklist from the devops agent; the 512 MB task limit (ask the organizers for 1 or 2 GB); the KBA licence (decision 18); one full run of the squad flow on real work (the tester agent has now run once, on `w4-well-protected`); the test hook has not been seen to fire. From the tester, minor: `/well-protected?iso3=ZZZ` returns 200 with 0 features where the project rule says 404 for unknown ids; the ISRA and GFW filter rows say "no data yet" while the data sources card says "Not available yet". A server started on 26 Nov 13:33 still holds port 8000 with old code (404 on `/well-protected`): restart it before checking by hand.
-<!-- next-up:end -->
-
-Older sections below can be out of date. The newest dated entries are at the end of this file. The business-analyst refreshes only the block above ("what's next" mode, `.kiro/agents/business-analyst.md`).
-
-Update this file at the end of every shift, in the same commit as your work.
-Last updated: 2 Dec 2026.
-
-## Where the code is
 All code is committed and pushed to the public GitHub repository:
 https://github.com/Stella747/Global-Data-Science-Challenge-09 (branch master).
-Everything is committed except `data/processed/country_stats.json` (built locally;
-see "Blocked or waiting"), `data/processed/manifest.json` (a local build record) and
-the unbuilt `requirements-sync-agent` spec.
+The public edition runs on six fabricated polygons and makes no claim to reproduce genuine marine evidence.
+
+Older detailed entries are retained below for historical reference but the "next up" tracker is no longer maintained for this public archive.
 
 ## Done
 - Map visibility 1 and 2 (spec `map-visibility`, tasks 1 to 5): large centered map,

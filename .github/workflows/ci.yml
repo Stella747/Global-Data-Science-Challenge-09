@@ -21,11 +21,11 @@ jobs:
       - name: Install dependencies
         run: |
           python -m venv .venv
-          .\.venv\Scripts\python.exe -m pip install --upgrade pip
-          .\.venv\Scripts\python.exe -m pip install -r solution/backend/requirements.txt
+          ./.venv/bin/python -m pip install --upgrade pip
+          ./.venv/bin/python -m pip install -r solution/backend/requirements.txt
       - name: Run data-independent tests
         run: |
-          .\.venv\Scripts\python.exe -m pytest \
+          ./.venv/bin/python -m pytest \
             solution/backend/tests/test_guardrails.py \
             solution/backend/tests/test_ontology.py \
             solution/backend/tests/test_share_link_frontend_contract.py \
@@ -37,4 +37,4 @@ jobs:
             -q
       - name: Run smoke check
         run: |
-          .\.venv\Scripts\python.exe scripts/smoke_check.py
+          ./.venv/bin/python solution/scripts/smoke_check.py
