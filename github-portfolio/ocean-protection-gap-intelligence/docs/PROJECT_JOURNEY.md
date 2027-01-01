@@ -79,3 +79,17 @@ A portfolio should demonstrate engineering without redistributing data that belo
 - Expand screen-reader, mobile, multi-browser and concurrency testing.
 - Add formal data-impact checks for repaired or invalid geometries.
 - Apply HTTPS, restrictive CORS, rate limits and abuse controls before public cloud hosting.
+
+## Authorship
+
+**Lead developer:** Reimeena747 — responsible for the architecture, backend APIs, map frontend, data pipeline, AI grounding/guardrails, CI, and this portfolio write-up.
+
+**Team contributions (Capgemini GDSC 2026 squad):**
+- **Business analyst** — requirements tracking and weekly briefs (`docs/requirements-checklist.md`).
+- **Data engineer** — dataset loaders, builds, and data-quality checks (`backend/core/loaders.py`, `scripts/build_*.py`).
+- **Architect** — API contracts and design decisions (`docs/contracts.md`).
+- **Tester** — manual checklists, automated test coverage, and release verification.
+- **Code reviewer** — independent review notes and pre-merge checks.
+
+The public repository runs on six fabricated polygons; it demonstrates the engineering and does not redistribute licensed marine datasets.
+

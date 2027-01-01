@@ -42,13 +42,7 @@ Data lives in `data/` and is not all in git.
 
 | Path | In git? | Notes |
 |---|---|---|
-Everything so far lives on the local branch `integration`, which contains all
-other branches. All code is committed and pushed to the public GitHub repository:
-https://github.com/Stella747/Global-Data-Science-Challenge-09 (branch master).
 
-Everything is committed except `data/processed/country_stats.json` (built locally;
-see "Blocked or waiting"), `data/processed/manifest.json` (a local build record) and
-the unbuilt `requirements-sync-agent` spec.
 | `data/raw/Datasets.zip` | No (ignored) | About 560 MB. Share it through agreed storage, not git. |
 | `data/raw/Datasets/Datasets/EEZ.zip` | No (ignored) | Marine Regions EEZ x IHO v5 shapefile (about 127 MB zipped). |
 | `data/processed/eez.parquet` | Not yet | Built by `scripts/build_eez_layers.py`. Small (about 661 KB). |
