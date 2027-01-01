@@ -28,9 +28,12 @@ jobs:
           .\.venv\Scripts\python.exe -m pytest \
             solution/backend/tests/test_guardrails.py \
             solution/backend/tests/test_ontology.py \
-            solution/scripts/tests/test_sync_requirements.py \
+            solution/backend/tests/test_share_link_frontend_contract.py \
+            solution/backend/tests/test_chat_frontend_contract.py \
+            solution/backend/tests/test_glossary.py \
+            solution/backend/tests/test_upload_filters.py \
+            solution/backend/tests/test_sources_frontend_contract.py \
             solution/scripts/tests/test_open_work.py \
-            solution/scripts/tests/test_sources_integration.py \
             -q
       - name: Run smoke check
         run: |
