@@ -49,6 +49,7 @@ jobs:
           CHAT_AGENT_ENABLED: "false"
           AGENTS_WARM: "0"
           AWS_EC2_METADATA_DISABLED: "true"
+          PYTHONPATH: solution
         run: |
           ./.venv/bin/python -m pytest solution/backend/tests/test_guardrails.py -q --no-header
 
