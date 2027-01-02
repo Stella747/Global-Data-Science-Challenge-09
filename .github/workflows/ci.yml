@@ -18,12 +18,21 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gdal-bin libgdal-dev libgeos-dev libproj-dev
       - name: Install dependencies
         run: |
           python -m venv .venv
           ./.venv/bin/python -m pip install --upgrade pip
           ./.venv/bin/python -m pip install -r solution/backend/requirements.txt
       - name: Run data-independent tests
+        env:
+          OCEAN_LLM: "off"
+          CHAT_AGENT_ENABLED: "false"
+          AGENTS_WARM: "0"
+          AWS_EC2_METADATA_DISABLED: "true"
         run: |
           ./.venv/bin/python -m pytest \
             solution/backend/tests/test_guardrails.py \
@@ -36,5 +45,10 @@ jobs:
             solution/scripts/tests/test_open_work.py \
             -q
       - name: Run smoke check
+        env:
+          OCEAN_LLM: "off"
+          CHAT_AGENT_ENABLED: "false"
+          AGENTS_WARM: "0"
+          AWS_EC2_METADATA_DISABLED: "true"
         run: |
           ./.venv/bin/python solution/scripts/smoke_check.py
