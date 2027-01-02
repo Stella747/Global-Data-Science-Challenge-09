@@ -33,11 +33,12 @@ jobs:
           CHAT_AGENT_ENABLED: "false"
           AGENTS_WARM: "0"
           AWS_EC2_METADATA_DISABLED: "true"
+          PYTHONPATH: solution
         run: |
           ./.venv/bin/python -c "
           import geopandas, shapely, pyproj, pandas, numpy
           from backend.api.main import app
-          from backend.guardrails import Guardrails
+          from backend.services import guardrails
           print('All imports OK')
           print('FastAPI app routes count:', len(app.routes))
           print('Guardrails loaded successfully')
