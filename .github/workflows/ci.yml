@@ -27,6 +27,7 @@ jobs:
           python -m venv .venv
           ./.venv/bin/python -m pip install --upgrade pip
           ./.venv/bin/python -m pip install -r solution/backend/requirements.txt
+          ./.venv/bin/python -m pip install pytest
       - name: Verify imports and basic sanity
         env:
           OCEAN_LLM: "off"
